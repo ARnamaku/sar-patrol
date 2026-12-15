@@ -1,1 +1,1 @@
-{"version":"0.0.9","notes":"Grafis otomatis sesuai perangkat + pilihan Rendah, Sedang, Tinggi, Ekstrem dan batas 30/60 FPS. Mode Rendah jauh lebih ringan untuk laptop lama dan HP kelas menengah. Penghitung FPS di Pengaturan."}
+{"version":"0.0.10","notes":"Lebih lancar di laptop/HP lemah: objek dermaga digabung (draw call berkurang ±40%), deteksi grafis Ryzen/Vega bawaan diperbaiki, batas 30 FPS otomatis bila perlu, peringatan bila browser tidak memakai GPU, tombol Salin info perangkat."}

@@ -156,7 +156,7 @@ kbd{font:600 13px "Chakra Petch";min-width:30px;text-align:center;padding:3px 7p
     <div class="setrow"><label for="vRadio">Volume radio HT</label><input id="vRadio" type="range" min="0" max="1" step="0.05" value="0.9"></div>
     <div class="setrow"><label for="voiceOn">Suara bicara HT</label><select id="voiceOn" class="sel"><option value="1">Nyala</option><option value="0">Mati</option></select></div></div>
    <div class="setgrp"><h4>Grafis</h4>
-    <div class="setrow"><label for="gfx">Kualitas grafis</label><select id="gfx" class="sel"><option value="auto">Otomatis (disarankan)</option><option value="0">Rendah</option><option value="1">Sedang</option><option value="2">Tinggi</option><option value="3">Ekstrem</option></select></div><div class="setrow"><label for="fpsCap">Batas FPS</label><select id="fpsCap" class="sel"><option value="30">30 FPS · hemat baterai</option><option value="60">60 FPS · lebih mulus</option></select></div><div class="setrow"><label for="fpsShow">Tampilkan FPS</label><select id="fpsShow" class="sel"><option value="0">Mati</option><option value="1">Nyala</option></select></div><p class="sethint" id="gfxInfo"></p></div>
+    <div class="setrow"><label for="gfx">Kualitas grafis</label><select id="gfx" class="sel"><option value="auto">Otomatis (disarankan)</option><option value="0">Rendah</option><option value="1">Sedang</option><option value="2">Tinggi</option><option value="3">Ekstrem</option></select></div><div class="setrow"><label for="fpsCap">Batas FPS</label><select id="fpsCap" class="sel"><option value="30">30 FPS · hemat baterai</option><option value="60">60 FPS · lebih mulus</option></select></div><div class="setrow"><label for="fpsShow">Tampilkan FPS</label><select id="fpsShow" class="sel"><option value="0">Mati</option><option value="1">Nyala</option></select></div><p class="sethint" id="gfxInfo"></p><div class="setbtns"><button type="button" id="btnDiag">Salin info perangkat</button></div></div>
    <div class="setgrp"><h4>Game</h4>
     <div class="setrow"><label for="autoUpd">Pembaruan otomatis</label><select id="autoUpd" class="sel"><option value="1">Nyala</option><option value="0">Tanya dulu</option></select></div>
     <div class="setbtns"><button type="button" id="btnUpd2">Periksa pembaruan</button><button type="button" id="btnReplay">Putar ulang opening</button><button type="button" id="btnProf">Ubah profil kapten</button></div></div>
@@ -459,7 +459,7 @@ const COMPASS=['utara','timur laut','timur','tenggara','selatan','barat daya','b
 const compassName=b=>COMPASS[Math.round(((b%360)+360)%360/45)%8];
 
 /* ================= SAVE ================= */
-const APP_VERSION='0.0.9';
+const APP_VERSION='0.0.10';
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 let SAVE={best:{},boat:'patrol',mission:0,vol:.8,rvol:.9,voice:1,gfx:1,helm:1,intro:1,cine:1,autoUpd:1,introSeen:0,cineSeen:{}};
 try{const s=JSON.parse(localStorage.getItem('sarpatrol.v1')||'null');if(s)SAVE=Object.assign(SAVE,s);}catch(e){}
@@ -467,14 +467,19 @@ try{const s=JSON.parse(localStorage.getItem('sarpatrol.v1')||'null');if(s)SAVE=O
 const IS_MOB=matchMedia('(pointer:coarse)').matches;
 const GPU=(()=>{try{const c=document.createElement('canvas');const g2=c.getContext('webgl2');const g=g2||c.getContext('webgl');if(!g)return{name:'',webgl2:false};
  const e=g.getExtension('WEBGL_debug_renderer_info');const n=String((e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER))||'');const lc=g.getExtension('WEBGL_lose_context');if(lc)lc.loseContext();return{name:n,webgl2:!!g2};}catch(err){return{name:'',webgl2:false};}})();
+const SOFT_GL=()=>/swiftshader|llvmpipe|softpipe|basic render|microsoft basic|software/i.test(GPU.name);
 function detectTier(){const n=GPU.name.toLowerCase();let t;
  if(/swiftshader|llvmpipe|software|basic render|microsoft basic/.test(n))t=0;
  else if(/apple m[1-9]|rtx [2-9]0[6-9]0|rtx [3-9]0[7-9]0|rtx 40|rtx 50|radeon rx [67][7-9]\d\d|arc a7/.test(n))t=3;
  else if(/geforce (gtx|rtx)|quadro|radeon rx|radeon pro|arc a|apple gpu|immortalis|adreno[^0-9]*(7[3-9]\d|8\d\d)/.test(n))t=2;
  else if(/iris\(r\) xe|iris xe|iris plus|uhd graphics (6[2-9]\d|7\d\d)|radeon\(tm\) (graphics|vega|6[0-9]0m|7[0-9]0m)|radeon graphics|radeon vega|\bvega\b|geforce mx|adreno[^0-9]*(6[4-9]\d|7[0-2]\d)|mali-g(7[6-9]\b|7\d\d|6[1-9]\d)|xclipse/.test(n))t=1;
  else if(/hd graphics|uhd graphics|iris pro|iris\(tm\)|iris graphics|adreno|mali|powervr|gma|videocore|geforce (gt|9|8)\d*/.test(n))t=0;
+ if(/vega [3-6]\b/.test(n))t=0;
  else t=IS_MOB?1:2;
  const mem=navigator.deviceMemory||8,cores=navigator.hardwareConcurrency||4;
+ // integrated AMD graphics report a generic name: judge them by the CPU (Ryzen 3 = 4 threads, Ryzen 5/7 = 8-16)
+ if(/radeon\(tm\) graphics|amd radeon graphics|radeon graphics/.test(n))t=cores<=4?0:cores<=8?1:2;
+ if(!IS_MOB&&cores<=4)t=Math.min(t,1);
  if(mem<=2)t=0;else if(mem<=4)t=Math.min(t,1);if(IS_MOB&&cores<=4)t=0;
  if(!GPU.webgl2)t=0;if(IS_MOB)t=Math.min(t,2);return t;}
 const QPS=[
@@ -1874,7 +1879,7 @@ function drawMissionMap(cv,m){if(!cv)return;const r=cv.getBoundingClientRect(),d
  const vg=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.7);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');x.fillStyle=vg;x.fillRect(0,0,W,H);}
 
 function renderSum(){const m=MISSIONS[G.mi];$('startSum').innerHTML=`<b>${esc(G.boatDef.name)}</b> · Misi ${G.mi+1}: <b>${esc(m.name)}</b> · kesulitan ${m.diff}/5`;}
-function showMenu(){if(QPEND){QPEND=false;applyQualityReload();return;}if(G.boat)G.boat.visible=true;if(!SAVE.cap)setTimeout(()=>{if(!SAVE.cap)openProfile(true);},250);refreshCaptain();endCine();if(G.binoc)toggleBinoc(false);G.misPicked=false;G.menuTab='missions';G.state='menu';setTimeout(showUpdBar,600);menu.classList.remove('hide');showHUD(false);$('result').classList.add('hide');$('pause').classList.add('hide');renderShips();renderMissions();renderSum();
+function showMenu(){setTimeout(softWarn,800);if(QPEND){QPEND=false;applyQualityReload();return;}if(G.boat)G.boat.visible=true;if(!SAVE.cap)setTimeout(()=>{if(!SAVE.cap)openProfile(true);},250);refreshCaptain();endCine();if(G.binoc)toggleBinoc(false);G.misPicked=false;G.menuTab='missions';G.state='menu';setTimeout(showUpdBar,600);menu.classList.remove('hide');showHUD(false);$('result').classList.add('hide');$('pause').classList.add('hide');renderShips();renderMissions();renderSum();
  startMission(G.mi,false);goTab('missions');setStep(1);renderWallet();RADIO.q.length=0;htEl.style.opacity=0;try{speechSynthesis.cancel();}catch(e){}}
 function showHUD(v){hud.classList.toggle('hide',!v);if(v){menu.classList.add('hide');sizeCanvases();}}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='ships'&&!G.misPicked){toast('Pilih misi dulu, lalu tekan Lanjut',1.8);return;}G.menuTab=b.dataset.tab;if(b.dataset.tab==='ships'){renderShips();setStep(2);}else if(b.dataset.tab==='missions')setStep(1);document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));['ships','missions','controls','settings'].forEach(t=>$('tab-'+t).classList.toggle('hide',t!==b.dataset.tab));});
@@ -1890,7 +1895,7 @@ $('vRadio').oninput=e=>{SAVE.rvol=+e.target.value;if(AU.radio)AU.radio.gain.valu
 $('voiceOn').onchange=e=>{SAVE.voice=+e.target.value;store();};
 $('gfx').onchange=e=>{const v=e.target.value;SAVE.q=v==='auto'?'auto':+v;if(v==='auto')SAVE.qAutoCap=null;store();gfxInfo();
  if(G.state==='play'||G.state==='paused'){QPEND=true;toast('Grafis baru dipakai setelah kembali ke menu',2.4);}else applyQualityReload();};
-$('fpsCap').onchange=e=>{SAVE.fps=+e.target.value;store();gfxInfo();};
+$('fpsCap').onchange=e=>{SAVE.fps=+e.target.value;SAVE.fpsUser=1;store();gfxInfo();};
 $('fpsShow').onchange=e=>{SAVE.showFps=e.target.value==='1'?1:0;store();$('fpsTag').classList.toggle('hide',!SAVE.showFps);};
 function pause(on){if(G.state!=='play'&&G.state!=='paused')return;G.state=on?'paused':'play';$('pause').classList.toggle('hide',!on);$('pauseInfo').textContent=`Misi ${G.mi+1}: ${MISSIONS[G.mi].name} · ${G.delivered}/${G.total} korban tiba · sisa ${fmtT(G.time)}`;
  if(AU.ctx){on?AU.ctx.suspend():AU.ctx.resume();}try{on?speechSynthesis.pause():speechSynthesis.resume();}catch(e){}}
@@ -1943,8 +1948,11 @@ $('btnProf').onclick=()=>openProfile(false);$('capChip').onclick=()=>openProfile
 let QPEND=false;
 function gpuShort(){const n=GPU.name.replace(/^ANGLE \(([^,]+), /,'').replace(/ Direct3D.*| \(0x.*|, D3D.*|OpenGL.*|Vulkan.*/,'').replace(/\)$/,'').trim();return n||GPU.name.slice(0,60)||'tidak diketahui';}
 function gfxInfo(){const el=$('gfxInfo');if(!el)return;const auto=SAVE.q==='auto';el.innerHTML=`Kartu grafis: <b>${esc(gpuShort())}</b>${navigator.deviceMemory?` · RAM ±${navigator.deviceMemory} GB`:''}<br>${auto?`Otomatis memilih <b>${QPS[Math.min(QDET,SAVE.qAutoCap==null?3:SAVE.qAutoCap)].name}</b>`:`Dipilih manual: <b>${QPS[Math.max(0,Math.min(3,+SAVE.q|0))].name}</b>`} · sedang dipakai: <b>${QP.name}</b> · batas ${SAVE.fps} FPS`;}
+function diagText(){return `SAR Patrol v${APP_VERSION}\nGPU: ${GPU.name||'-'}\nWebGL2: ${GPU.webgl2?'ya':'tidak'} · Akselerasi GPU: ${SOFT_GL()?'MATI (software)':'aktif'}\nCPU thread: ${navigator.hardwareConcurrency||'?'} · RAM: ${navigator.deviceMemory?navigator.deviceMemory+' GB':'?'}\nGrafis: ${SAVE.q==='auto'?'Otomatis':'manual'} → ${QP.name} · resolusi ${Math.round((PERF?PERF.r:1)*100)}% · batas ${SAVE.fps} FPS · FPS terakhir ${Math.round(PERF.last||0)}\nLayar: ${innerWidth}×${innerHeight} @${devicePixelRatio}x\nBrowser: ${navigator.userAgent}`;}
+function softWarn(){if(!SOFT_GL()||softWarn.done)return;softWarn.done=1;const d=document.createElement('div');d.id='softWarn';d.innerHTML=`<b>Browser tidak memakai kartu grafis (GPU)</b><span>Game digambar oleh prosesor, jadi akan sangat lambat apa pun pengaturannya. Nyalakan <b>Gunakan akselerasi grafis jika tersedia</b> di pengaturan Chrome/Edge (Sistem), perbarui driver grafis, lalu buka ulang browser.</span><button type="button">Mengerti</button>`;d.querySelector('button').onclick=()=>d.remove();document.body.appendChild(d);}
 function applyQualityReload(){store();const o=document.createElement('div');o.className='qreload';o.textContent='Menerapkan grafis…';document.body.appendChild(o);setTimeout(()=>location.reload(),350);}
 
+$('btnDiag').onclick=async()=>{const t=diagText();try{await navigator.clipboard.writeText(t);toast('Info perangkat disalin — tempel di chat',2.4);}catch(e){prompt('Salin info perangkat ini:',t);}};
 $('pauseBtn').onclick=()=>pause(true);$('bResume').onclick=()=>pause(false);
 $('bRestart').onclick=()=>{$('pause').classList.add('hide');if(AU.ctx)AU.ctx.resume();startMission(G.mi);};
 $('bQuit').onclick=()=>{if(AU.ctx)AU.ctx.resume();showMenu();};
@@ -2316,6 +2324,7 @@ const PERF={acc:0,n:0,r:PRMAX(),low:0};
 
 /* automatic mode: if the game stays slow even at the lowest resolution, step the preset down (and remember it) */
 function autoQuality(fps,atMin,atMax){if(SAVE.q!=='auto'||G.state!=='play')return;const tgt=SAVE.fps;
+ if(atMin&&fps<tgt*.75&&QP===QPS[0]&&tgt===60&&!SAVE.fpsUser){if(++AQ.low>=3){AQ.low=0;SAVE.fps=30;store();const c=$('fpsCap');if(c)c.value='30';toast('Batas FPS otomatis 30 supaya gerakan stabil',2.6);}return;}
  if(atMin&&fps<tgt*.75){if(++AQ.low>=3&&QT>0){AQ.low=0;const nt=Math.max(0,(SAVE.qAutoCap==null?QT:SAVE.qAutoCap)-1);if(nt<QT||SAVE.qAutoCap==null){SAVE.qAutoCap=Math.min(nt,QT-1);store();
    // apply what can change without reloading
    QP=QPS[SAVE.qAutoCap];setupComposer();PERF.r=PRMAX();renderer.setPixelRatio(PERF.r);setTexel();
@@ -2331,7 +2340,7 @@ function frame(now){
  {const P=PERF;P.acc+=rawDt;P.n++;if(P.acc>2){const fps=P.n/P.acc;P.acc=0;P.n=0;const mx=PRMAX(),mn=PRMIN();let r=P.r;
   const tgt=SAVE.fps;if(SAVE.showFps){const t=$('fpsTag');t.textContent=document.body.classList.contains('mob')?Math.round(fps)+' FPS':Math.round(fps)+' FPS · '+QP.name+' · '+Math.round(r*100)+'%';}
   if(fps<tgt*.8)P.low++;else P.low=0;if(P.low>=2&&r>mn){r=Math.max(mn,r-.12);P.low=0;}else if(fps>tgt*.95&&r<mx)r=Math.min(mx,r+.08);
-  autoQuality(fps,r<=mn+.001,r>=mx-.001);if(r!==P.r){P.r=r;renderer.setPixelRatio(r);setTimeout(setTexel,0);if(composer)composer.setPixelRatio?composer.setPixelRatio(r):0;if(composer)composer.setSize(innerWidth,innerHeight);}}}
+  P.last=fps;autoQuality(fps,r<=mn+.001,r>=mx-.001);if(r!==P.r){P.r=r;renderer.setPixelRatio(r);setTimeout(setTexel,0);if(composer)composer.setPixelRatio?composer.setPixelRatio(r):0;if(composer)composer.setSize(innerWidth,innerHeight);}}}
  if(G.state==='paused'){draw();return;}
  G.t+=dt;SEA.time+=dt;skyU.uT.value=G.t;G.sweep=(G.sweep+dt*1.7)%(Math.PI*2);
  SEA.cam[0]=camera.position.x;SEA.cam[1]=camera.position.z;waveU.uCam.value.set(SEA.cam[0],SEA.cam[1]);waveU.uTime.value=SEA.time;waveU.uSet.value=setFactor(SEA.time);
@@ -2362,6 +2371,25 @@ window.__G=G;window.__BIN=BIN;window.__ENV=applyEnv;window.__INTRO=INTRO;window.
 bootFill.style.width='100%';
 bootMsg.textContent='Memuat model kapal 3D…';
 const BOAT_LOAD={};function ensureBoat(id){if(MODELS[id])return Promise.resolve();return BOAT_LOAD[id]||(BOAT_LOAD[id]=loadGLB(id).then(m=>{MODELS[id]=m;}).catch(e=>{console.warn('kapal',id,e);delete BOAT_LOAD[id];}));}
+
+/* weak devices: bake every static harbour mesh into one mesh per material (hundreds of draw calls -> a few dozen) */
+function toF32(at){const n=at.count,s=at.itemSize,f=new Float32Array(n*s);for(let i=0;i<n;i++){f[i*s]=at.getX(i);if(s>1)f[i*s+1]=at.getY(i);if(s>2)f[i*s+2]=at.getZ(i);if(s>3)f[i*s+3]=at.getW(i);}return new THREE.BufferAttribute(f,s);}
+function mergeStatic(root){if(QT>1||!PP.BGU||!PP.BGU.mergeGeometries)return;const skip=new Set();
+ const mark=o=>o&&o.traverse&&o.traverse(c=>skip.add(c));mark(root.userData.beam);mark(root.userData.beamMesh);mark(root.userData.amb);for(const f of FLAGS)mark(f.grp);
+ root.updateMatrixWorld(true);const groups=new Map();const done=[];
+ root.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||skip.has(o)||!o.visible||Array.isArray(o.material)||o.morphTargetInfluences)return;
+  let p=o;while(p){if(!p.visible)return;p=p.parent;}const g=o.geometry;if(!g||!g.attributes.position)return;
+  const names=['position','normal','uv'].filter(a=>g.attributes[a]).concat(g.attributes.color&&o.material.vertexColors?['color']:[]);
+  if(!names.includes('normal'))return;const key=o.material.uuid+'|'+names.join(',')+'|'+(g.index?'i':'n')+'|'+(o.castShadow?1:0);
+  if(!groups.has(key))groups.set(key,{mat:o.material,list:[],shadow:o.castShadow});groups.get(key).list.push(o);});
+ let before=0,after=0;
+ for(const {mat,list,shadow} of groups.values()){before+=list.length;if(list.length<2){after+=list.length;continue;}
+  try{const geos=list.map(o=>{const g=new THREE.BufferGeometry();for(const a of ['position','normal','uv','color'])if(o.geometry.attributes[a]&&list[0].geometry.attributes[a])g.setAttribute(a,toF32(o.geometry.attributes[a]));if(o.geometry.index)g.setIndex(o.geometry.index.clone());g.applyMatrix4(o.matrixWorld);return g;});
+   const mg=PP.BGU.mergeGeometries(geos,false);if(!mg){after+=list.length;continue;}geos.forEach(g=>g.dispose());
+   const m=new THREE.Mesh(mg,mat);m.castShadow=shadow;m.receiveShadow=true;m.frustumCulled=true;mg.computeBoundingSphere();scene.add(m);list.forEach(o=>{o.visible=false;done.push(o);});after++;}catch(e){after+=list.length;}}
+ for(const o of done){if(o.parent)o.parent.remove(o);}
+ console.info('[SAR] mergeStatic',before,'->',after,'mesh');}
+
 const LOPOLY=['street_lamp_01','ocean_buoy','lifebuoy','old_tyre','wooden_crate_01','barrel_03','island_tree_01'];
 async function loadGLB(name){await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='assets/m_'+name+'.js?v='+APP_VERSION;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc);});
  const bin=Uint8Array.from(atob(window.__GLB[name]),c=>c.charCodeAt(0)).buffer;delete window.__GLB[name];const gl=await new Promise((ok,no)=>new PP.GLTF().parse(bin,'',ok,no));return gl.scene;}
@@ -2370,6 +2398,7 @@ bootFill.style.width='85%';bootMsg.textContent='Memuat dermaga dan properti…';
 if(G.boatDef.id!=='patrol')await ensureBoat(G.boatDef.id);
 await Promise.all(['life_jacket','ocean_buoy','old_tyre','barrel_03','wooden_crate_01','lifebuoy','street_lamp_01',...(QP.rocks==='hi'?['coast_rocks_02']:QP.rocks==='lo'?['coast_rocks_02_lo']:[]),'island_tree_01'].map(n=>loadGLB(QT<2&&LOPOLY.includes(n)?n+'_lo':n).then(m=>{MODELS[n]=m;}).catch(e=>console.warn('aset',n,e))));
 try{decorateHarbor();}catch(e){console.warn(e);}
+try{mergeStatic(harbor);}catch(e){console.warn('merge',e);}
 try{buildWorld();}catch(e){console.warn('world',e);}
 setupComposer();sizeCanvases();econInit();if(!SAVE.owned[G.boatDef.id]){G.boatDef=BOATS[0];}
 bootMsg.textContent='Menyiapkan shader…';try{startMission(G.mi,false);await Promise.race([renderer.compileAsync(scene,camera),new Promise(r=>setTimeout(r,6000))]);}catch(e){}
@@ -2459,6 +2488,9 @@ body:not(.mob) #waveTxt{font-size:11px}
 #fpsTag{position:absolute;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));transform:translateX(-50%);font:700 11px "Chakra Petch",monospace;background:rgba(0,0,0,.55);color:#7dffb0;padding:2px 8px;border-radius:6px;pointer-events:none;z-index:5}
 .sethint{font-size:12px;color:var(--dim);line-height:1.5;margin:6px 0 0}
 body.mob #fpsTag{bottom:auto;left:auto;transform:none;top:calc(14px + env(safe-area-inset-top));right:calc(52px + env(safe-area-inset-right));zoom:var(--k,1)}
+
+#softWarn{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:29;width:min(560px,calc(100% - 24px));background:#3a0f06;border:1px solid #ff6a3d;border-radius:12px;padding:12px 14px;color:#fff;display:grid;gap:6px;font:500 13px/1.45 Inter,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#softWarn b{font-weight:700}#softWarn button{justify-self:end;padding:6px 14px;min-height:0}
 .qreload{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:rgba(2,8,12,.86);color:#fff;font:700 18px "Chakra Petch"}
 </style>
 </body>
