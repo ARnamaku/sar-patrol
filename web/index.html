@@ -457,7 +457,7 @@ const COMPASS=['utara','timur laut','timur','tenggara','selatan','barat daya','b
 const compassName=b=>COMPASS[Math.round(((b%360)+360)%360/45)%8];
 
 /* ================= SAVE ================= */
-const APP_VERSION='0.0.6';
+const APP_VERSION='0.0.7';
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 let SAVE={best:{},boat:'patrol',mission:0,vol:.8,rvol:.9,voice:1,gfx:1,helm:1,intro:1,cine:1,autoUpd:1,introSeen:0,cineSeen:{}};
 try{const s=JSON.parse(localStorage.getItem('sarpatrol.v1')||'null');if(s)SAVE=Object.assign(SAVE,s);}catch(e){}
@@ -1956,8 +1956,13 @@ function drawLever(){const v=G.thr,k=v/1.5+1/3;const kn=$('knob');kn.style.botto
 /* layout mode: phone landscape / portrait */
 function baseFov(){return document.body.classList.contains('port')?72:55;}
 function layoutMode(){const mob=IS_MOB||innerWidth<760||innerHeight<520;document.body.classList.toggle('mob',mob);document.body.classList.toggle('port',mob&&innerHeight>innerWidth*1.05);
+ {const w=innerWidth,hh=innerHeight,port=mob&&hh>w*1.05;let k;
+  if(!mob)k=clamp(Math.min(w/1440,hh/860),.68,1.35);else if(port)k=clamp(Math.min(w/390,hh/760),.82,1.6);else k=clamp(Math.min(w/844,hh/390),.8,1.5);
+  k=Math.round(k*100)/100;document.documentElement.style.setProperty('--k',k);
+  let km=port?clamp(w/420,.8,1.3):clamp(Math.min(w/1280,hh/760),.68,1.4);if(IS_MOB&&!port)km=Math.min(1.4,km*1.08);km=Math.round(km*100)/100;document.documentElement.style.setProperty('--km',km);document.documentElement.style.setProperty('--kt',Math.max(.8,Math.min(1.3,k)));LAYK=k;}
  if(!G.binoc&&!(G.cam&&G.cam.mode===2)){camera.fov=baseFov();camera.updateProjectionMatrix();}}
-function placeZoom(){const z=$('zoomBar'),b=document.body;if(!b.classList.contains('mob')||b.classList.contains('port')){z.style.top='';return;}const r=document.querySelector('.inst').getBoundingClientRect();if(r.height)z.style.top=Math.round(r.bottom+6)+'px';}
+let LAYK=1;
+function placeZoom(){const z=$('zoomBar'),b=document.body;if(!b.classList.contains('mob')||b.classList.contains('port')){z.style.top='';return;}const r=document.querySelector('.inst').getBoundingClientRect();if(r.height)z.style.top=Math.round(r.bottom/LAYK+6)+'px';}
 setInterval(placeZoom,1000);
 layoutMode();addEventListener('resize',()=>{layoutMode();setTexel();setTimeout(()=>{sizeCanvases();placeZoom();},60);});addEventListener('orientationchange',()=>setTimeout(()=>{layoutMode();sizeCanvases();},250));
 document.querySelectorAll('.touch button').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{keys[k]=true;e.preventDefault();});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false));});
@@ -2374,6 +2379,19 @@ body.port #toast{top:38%}body.port #notice{top:40%}
 body.port #binClose{top:auto;bottom:calc(220px + env(safe-area-inset-bottom));right:50%;transform:translateX(50%)}
 /* hide the desktop keyboard hint bar etc. if present */
 body.mob .keys,body.mob #keyHint{display:none}
+</style>
+
+<style id="autoLayout">
+/* ===== auto layout: every HUD cluster scales with one factor --k (set by layoutMode from the viewport) ===== */
+#hud .radarbox,#hud .inst,#hud .top,#capCard,#zoomBar,#misLbl,#ht,#tL,#tR,#pauseBtn,#evac{zoom:var(--k,1)}
+#notice,#toast{zoom:var(--kt,1)}
+#menu,.dlg>.in{zoom:var(--km,1)}
+/* desktop: smaller radar and gauges than before */
+body:not(.mob) #radar{width:156px;height:156px}
+body:not(.mob) .inst{width:184px;gap:6px}
+body:not(.mob) .inst .box{padding:6px 9px;gap:3px}
+body:not(.mob) #roll,body:not(.mob) #wavec{width:164px;height:64px}body:not(.mob) #wavec{height:76px}
+body:not(.mob) #waveTxt{font-size:11px}
 </style>
 </body>
 </html>

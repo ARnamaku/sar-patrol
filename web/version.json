@@ -1,1 +1,1 @@
-{"version":"0.0.6","notes":"HP mendatar: tombol zoom dan teropong pindah ke kanan di bawah indikator ombak, tinggi tuas gas menyesuaikan layar sehingga tidak bertabrakan."}
+{"version":"0.0.7","notes":"Tata letak otomatis untuk semua perangkat: HUD, kontrol, menu, dan dialog menyesuaikan ukuran layar (HP, tablet, laptop, monitor besar). Radar, indikator ombak, dan kemiringan dibuat lebih kecil."}
