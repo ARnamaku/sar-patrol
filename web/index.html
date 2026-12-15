@@ -8,6 +8,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' aria-hidden='true'%3E%3Cdefs%3E%3ClinearGradient id='lgO' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8b3d'/%3E%3Cstop offset='1' stop-color='%23e2420a'/%3E%3C/linearGradient%3E%3ClinearGradient id='lgS' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231d6f93'/%3E%3Cstop offset='1' stop-color='%23062634'/%3E%3C/linearGradient%3E%3CclipPath id='lgC'%3E%3Ccircle cx='60' cy='60' r='29'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx='60' cy='60' r='57' fill='%2306121a' stroke='%23ff5f14' stroke-width='2.5'/%3E%3Ccircle cx='60' cy='60' r='41' fill='none' stroke='%23f4f6f7' stroke-width='15'/%3E%3Ccircle cx='60' cy='60' r='41' fill='none' stroke='url(%23lgO)' stroke-width='15' stroke-dasharray='32.2 32.2' transform='rotate(-22.5 60 60)'/%3E%3Ccircle cx='60' cy='60' r='41' fill='none' stroke='rgba(0,0,0,.25)' stroke-width='1'/%3E%3Cg clip-path='url(%23lgC)'%3E%3Crect x='25' y='25' width='70' height='70' fill='url(%23lgS)'/%3E%3Cpath d='M38 64h44l-5 8H43z' fill='%23ff5f14'/%3E%3Cpath d='M47 64v-8h16l5 8z' fill='%23f4f6f7'/%3E%3Cpath d='M58 56v-7h2v7z' fill='%23f4f6f7'/%3E%3Cpath d='M26 74c6-4 10 3 17 0s11-4 17 0 11 4 17 0 11-4 18 0v22H26z' fill='%230a3446'/%3E%3Cpath d='M26 74c6-4 10 3 17 0s11-4 17 0 11 4 17 0 11-4 18 0' fill='none' stroke='%237fd8ff' stroke-width='2'/%3E%3C/g%3E%3Ctext x='60' y='14.5' text-anchor='middle' font-family='Chakra Petch,sans-serif' font-weight='700' font-size='8' fill='%23ff5f14' letter-spacing='2'%3ESAR%3C/text%3E%3C/svg%3E">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>SAR Patrol: Misi Samudra</title>
 <meta name="claude:search" content="Game 3D penyelamatan laut di browser: pilih kapal SAR, pilih satu dari sepuluh misi, berangkat dari dermaga dan evakuasi korban yang berenang dengan pelampung di tengah ombak. Ombak bisa membalikkan kapal, ada radar pelacak korban dan suara radio HT. Mirip simulator kapal atau game rescue boat.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -457,7 +459,7 @@ const COMPASS=['utara','timur laut','timur','tenggara','selatan','barat daya','b
 const compassName=b=>COMPASS[Math.round(((b%360)+360)%360/45)%8];
 
 /* ================= SAVE ================= */
-const APP_VERSION='0.0.7';
+const APP_VERSION='0.0.8';
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 let SAVE={best:{},boat:'patrol',mission:0,vol:.8,rvol:.9,voice:1,gfx:1,helm:1,intro:1,cine:1,autoUpd:1,introSeen:0,cineSeen:{}};
 try{const s=JSON.parse(localStorage.getItem('sarpatrol.v1')||'null');if(s)SAVE=Object.assign(SAVE,s);}catch(e){}

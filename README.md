@@ -69,7 +69,7 @@ Buka **[Releases terbaru](../../releases/latest)**, lalu pilih file sesuai peran
 
 Aplikasi memuat versi terbaru secara otomatis, jadi kamu tidak perlu mengunduh ulang setiap ada pembaruan.
 
-> **Catatan:** aplikasinya belum ditandatangani resmi. Windows mungkin menampilkan *SmartScreen* (pilih **Info lainnya → Tetap jalankan**). Di macOS, klik kanan aplikasi lalu pilih **Buka**. Di Android, izinkan pemasangan dari sumber ini. Kalau APK versi baru menolak dipasang di atas versi lama, hapus dulu versi lamanya.
+> **Catatan:** aplikasi Windows dan macOS belum memakai sertifikat berbayar, jadi Windows mungkin menampilkan *SmartScreen* (pilih **Info lainnya → Tetap jalankan**) dan di macOS klik kanan aplikasi lalu pilih **Buka**. Di Android, izinkan pemasangan dari sumber ini. Cek keaslian file dengan `SHA256SUMS.txt` di halaman rilis — lihat [SECURITY.md](SECURITY.md).
 
 ## 🎮 Kontrol
 
@@ -90,4 +90,4 @@ Browser modern dengan WebGL 2 (hampir semua HP dan laptop sejak 2018). Kalau ter
 
 ---
 
-<sub>Pustaka [three.js](https://threejs.org) (lisensi MIT) disertakan di `web/vendor/three/`.</sub>
+<sub>© 2026 ARnamaku — lihat [LICENSE](LICENSE). Pustaka [three.js](https://threejs.org) (lisensi MIT) disertakan di `web/vendor/three/`. Laporan keamanan: [SECURITY.md](SECURITY.md).</sub>

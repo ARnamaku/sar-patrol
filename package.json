@@ -1,10 +1,10 @@
 {
   "name": "sar-patrol",
   "productName": "SAR Patrol",
-  "version": "0.0.7",
+  "version": "0.0.8",
   "description": "SAR Patrol: Misi Samudra - game penyelamatan laut 3D",
   "author": "ARnamaku",
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE",
   "main": "electron/main.js",
   "scripts": {
     "start": "electron .",
@@ -12,18 +12,19 @@
     "dist:mac": "electron-builder --mac --publish never",
     "dist:linux": "electron-builder --linux --publish never",
     "cap:sync": "cap sync",
-    "android": "cap sync android && cd android && ./gradlew assembleDebug",
+    "android": "cap sync android && cd android && ./gradlew assembleRelease",
     "ios": "cap sync ios"
   },
   "devDependencies": {
-    "electron": "^33.2.0",
-    "electron-builder": "^25.1.8",
-    "@capacitor/cli": "^6.2.0"
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/assets": "^4.0.0"
   },
   "dependencies": {
-    "@capacitor/core": "^6.2.0",
-    "@capacitor/android": "^6.2.0",
-    "@capacitor/ios": "^6.2.0"
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/ios": "^9.2.0"
   },
   "build": {
     "appId": "io.github.arnamaku.sarpatrol",
@@ -36,7 +37,8 @@
       "electron/**",
       "web/**",
       "app.config.json",
-      "package.json"
+      "package.json",
+      "build/icon.png"
     ],
     "win": {
       "target": [
@@ -91,5 +93,8 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/ARnamaku/sar-patrol.git"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }

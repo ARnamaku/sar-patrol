@@ -1,1 +1,1 @@
-{"version":"0.0.7","notes":"Tata letak otomatis untuk semua perangkat: HUD, kontrol, menu, dan dialog menyesuaikan ukuran layar (HP, tablet, laptop, monitor besar). Radar, indikator ombak, dan kemiringan dibuat lebih kecil."}
+{"version":"0.0.8","notes":"Pembaruan keamanan: kebijakan keamanan konten di situs, aplikasi desktop dan Android dikunci ke alamat game, Electron terbaru, APK siap ditandatangani kunci tetap, checksum SHA-256 untuk setiap rilis."}

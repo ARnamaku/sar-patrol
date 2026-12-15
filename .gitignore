@@ -3,3 +3,13 @@ dist/
 android/
 ios/
 build-ios/
+
+# secrets & signing keys must never be committed
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+.env
+.env.*
+keystore.properties
