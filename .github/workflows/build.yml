@@ -60,6 +60,7 @@ jobs:
           - { os: macos-latest, cmd: 'dist:mac' }
           - { os: ubuntu-latest, cmd: 'dist:linux' }
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
         with: { persist-credentials: false }
@@ -144,6 +145,8 @@ jobs:
   release:
     name: GitHub Release
     needs: [version, desktop, android]
+    # publish even if one desktop platform (e.g. a stuck macOS runner) did not finish; the others still ship
+    if: ${{ !cancelled() && needs.version.result == 'success' && needs.android.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
