@@ -457,7 +457,7 @@ const COMPASS=['utara','timur laut','timur','tenggara','selatan','barat daya','b
 const compassName=b=>COMPASS[Math.round(((b%360)+360)%360/45)%8];
 
 /* ================= SAVE ================= */
-const APP_VERSION='0.0.5';
+const APP_VERSION='0.0.6';
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 let SAVE={best:{},boat:'patrol',mission:0,vol:.8,rvol:.9,voice:1,gfx:1,helm:1,intro:1,cine:1,autoUpd:1,introSeen:0,cineSeen:{}};
 try{const s=JSON.parse(localStorage.getItem('sarpatrol.v1')||'null');if(s)SAVE=Object.assign(SAVE,s);}catch(e){}
@@ -1957,7 +1957,9 @@ function drawLever(){const v=G.thr,k=v/1.5+1/3;const kn=$('knob');kn.style.botto
 function baseFov(){return document.body.classList.contains('port')?72:55;}
 function layoutMode(){const mob=IS_MOB||innerWidth<760||innerHeight<520;document.body.classList.toggle('mob',mob);document.body.classList.toggle('port',mob&&innerHeight>innerWidth*1.05);
  if(!G.binoc&&!(G.cam&&G.cam.mode===2)){camera.fov=baseFov();camera.updateProjectionMatrix();}}
-layoutMode();addEventListener('resize',()=>{layoutMode();setTexel();setTimeout(sizeCanvases,50);});addEventListener('orientationchange',()=>setTimeout(()=>{layoutMode();sizeCanvases();},250));
+function placeZoom(){const z=$('zoomBar'),b=document.body;if(!b.classList.contains('mob')||b.classList.contains('port')){z.style.top='';return;}const r=document.querySelector('.inst').getBoundingClientRect();if(r.height)z.style.top=Math.round(r.bottom+6)+'px';}
+setInterval(placeZoom,1000);
+layoutMode();addEventListener('resize',()=>{layoutMode();setTexel();setTimeout(()=>{sizeCanvases();placeZoom();},60);});addEventListener('orientationchange',()=>setTimeout(()=>{layoutMode();sizeCanvases();},250));
 document.querySelectorAll('.touch button').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{keys[k]=true;e.preventDefault();});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false));});
 $('introSkip').onclick=e=>{e.stopPropagation();endIntro();};
 addEventListener('resize',()=>{if(G.state==='menu'&&$('mapC'))drawMissionMap($('mapC'),MISSIONS[G.mi]);miMat.uniforms.uScale.value=innerHeight*.9;slMat.uniforms.uScale.value=innerHeight*.9;slMat.uniforms.uRes.value.set(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);if(composer)composer.setSize(innerWidth,innerHeight);sizeCanvases();});
@@ -2347,6 +2349,9 @@ body.mob .inst .thr,body.mob .inst .rud,body.mob .inst .row.sm,body.mob #waveTxt
 body.mob #wavec{width:74px;height:30px}body.mob #roll{width:74px;height:28px}
 body.mob #ht{top:auto;bottom:calc(8px + env(safe-area-inset-bottom));left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 290px);padding:5px 10px 6px;border-radius:10px;background:rgba(6,22,16,.82)}
 body.mob #ht .who{font-size:9.5px}body.mob #ht p{font-size:11.5px;line-height:1.32;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+body.mob:not(.port) #zoomBar{left:auto;right:calc(6px + env(safe-area-inset-right));top:calc(126px + env(safe-area-inset-top));flex-direction:row}
+body.mob:not(.port) #lever{height:clamp(104px,calc(100dvh - 176px - env(safe-area-inset-bottom)),168px)}
+@media (max-height:360px){body.mob:not(.port) #radar{width:74px;height:74px}body.mob:not(.port) .inst .box{width:78px}body.mob:not(.port) #wavec{height:24px}body.mob:not(.port) #roll{height:22px}body.mob:not(.port) #zoomBar{top:calc(112px + env(safe-area-inset-top))}body.mob:not(.port) #zoomBar button{width:32px;height:32px}body.mob:not(.port) #tR button{width:66px;height:66px}}
 body.mob:not(.port) #ht{left:calc(96px + env(safe-area-inset-left));right:calc(184px + env(safe-area-inset-right));transform:none;width:auto;max-width:none}
 body.mob #toast{top:30%;font-size:14px;padding:6px 14px}body.mob #notice{top:28%;padding:10px 30px}
 body.mob #evac{transform:scale(.8)}
