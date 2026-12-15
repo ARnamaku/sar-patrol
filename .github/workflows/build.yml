@@ -115,7 +115,9 @@ jobs:
             echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
             "$BT/zipalign" -p -f 4 app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
             "$BT/apksigner" sign --ks "$RUNNER_TEMP/release.jks" --ks-pass env:KS_PASS --ks-key-alias "$KEY_ALIAS" --key-pass "env:$KP_VAR" --out "../sar-patrol-$VER.apk" "$RUNNER_TEMP/aligned.apk"
-            "$BT/apksigner" verify --print-certs "../sar-patrol-$VER.apk" | grep -E "Signer #1 certificate (DN|SHA-256)"
+            "$BT/apksigner" verify --verbose "../sar-patrol-$VER.apk" | grep -E "^Verifies|scheme" || true
+            "$BT/apksigner" verify --print-certs "../sar-patrol-$VER.apk" > "$RUNNER_TEMP/certs.txt"
+            grep -iE "certificate (DN|SHA-256)" "$RUNNER_TEMP/certs.txt" || cat "$RUNNER_TEMP/certs.txt"
             rm -f "$RUNNER_TEMP/release.jks"
             echo "### ✅ APK rilis bertanda tangan kunci tetap" >> "$GITHUB_STEP_SUMMARY"
           else
