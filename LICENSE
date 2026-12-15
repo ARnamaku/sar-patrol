@@ -11,7 +11,7 @@ Tanpa izin tertulis dari pemilik hak cipta, kamu tidak boleh:
   - memakai nama "SAR Patrol: Misi Samudra" atau logonya untuk produk lain.
 
 Komponen pihak ketiga tetap mengikuti lisensinya masing-masing:
-  - three.js (web/vendor/three/) — lisensi MIT, lihat web/vendor/three/LICENSE
+  - three.js (web/vendor/three-r180/) — lisensi MIT, lihat web/vendor/three-r180/LICENSE
   - aset tekstur dan model dari koleksi berlisensi CC0 — bebas dipakai sesuai lisensi CC0.
 
 PERANGKAT LUNAK INI DISEDIAKAN "SEBAGAIMANA ADANYA", TANPA JAMINAN APA PUN.

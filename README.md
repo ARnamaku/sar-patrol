@@ -98,4 +98,4 @@ Wajib browser dengan **WebGL 2** (Chrome, Edge, Firefox, Safari versi terbaru). 
 
 ---
 
-<sub>© 2026 ARnamaku — lihat [LICENSE](LICENSE). Pustaka [three.js](https://threejs.org) (lisensi MIT) disertakan di `web/vendor/three/`. Laporan keamanan: [SECURITY.md](SECURITY.md).</sub>
+<sub>© 2026 ARnamaku — lihat [LICENSE](LICENSE). Pustaka [three.js](https://threejs.org) (lisensi MIT) disertakan di `web/vendor/three-r180/`. Laporan keamanan: [SECURITY.md](SECURITY.md).</sub>
