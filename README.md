@@ -1,36 +1,93 @@
-<p align="center"><img src="web/icons/icon-256.png" width="128" alt="Logo SAR Patrol"></p>
+<p align="center">
+  <img src="docs/preview/banner.jpg" alt="SAR Patrol: Misi Samudra — kapal SAR melaju di laut saat senja" width="100%">
+</p>
 
-# SAR Patrol: Misi Samudra
+<p align="center">
+  <a href="https://arnamaku.github.io/sar-patrol/"><img alt="Main di browser" src="https://img.shields.io/badge/%E2%96%B6%20MAIN%20SEKARANG-di%20browser-ff5f14?style=for-the-badge"></a>
+  <a href="../../releases/latest"><img alt="Unduh" src="https://img.shields.io/github/v/release/ARnamaku/sar-patrol?label=UNDUH&style=for-the-badge&color=0f9d8a"></a>
+  <a href="../../releases"><img alt="Jumlah unduhan" src="https://img.shields.io/github/downloads/ARnamaku/sar-patrol/total?label=diunduh&style=for-the-badge&color=24476b"></a>
+</p>
 
-Game penyelamatan laut 3D. Kemudikan kapal SAR keluar dari dermaga, baca arah ombak, pantau radar, dan bawa semua korban pulang dengan selamat.
+<p align="center"><b>Gratis · Tanpa iklan · Bahasa Indonesia · Bisa dimainkan di HP dan laptop</b></p>
 
-## ▶ Main sekarang
+---
+
+Panggilan darurat masuk lewat radio HT. Sebuah perahu terbalik di luar pemecah ombak, ada penumpang di air, dan ombak terus naik. Kamu kapten kapal SAR-nya: lepas tali dari dermaga, baca arah ombak, cari korban dengan teropong, lempar pelampung, lalu bawa semua orang pulang sebelum waktunya habis.
+
+<p align="center">
+  <img src="docs/preview/senja.jpg" alt="Kapal patroli melaju saat senja dengan jejak buih baling-baling" width="49%">
+  <img src="docs/preview/badai-malam.jpg" alt="Kapal patroli menembus badai di malam hari" width="49%">
+</p>
+
+## ✨ Kenapa layak dicoba
+
+| | |
+|---|---|
+| 🌊 **Laut yang hidup** | Ombak 3D tanpa batas yang bisa mengangkat, memiringkan, bahkan membalikkan kapal. Jejak buih baling-baling mengikuti setiap belokan. |
+| 🛟 **Penyelamatan sungguhan** | Lempar pelampung bertali, korban berpegangan, lalu tarik ke sisi kapal. Hati-hati: korban yang tertabrak tiga kali tidak tertolong. |
+| 🔭 **Teropong & radar** | Sapu laut dengan teropong untuk menemukan korban. Korban yang terlihat langsung ditandai di radar. |
+| 📻 **Radio HT bersuara** | Pos SAR memanggil kamu dengan nama kapten pilihanmu. Lengkap dengan desis radio. |
+| 🚤 **4 kapal berbeda** | Kapal patroli 14 m, RIB penyelamat, jet ski + sled, dan kapal penyelamat 32 m, masing-masing dengan rasa kemudi sendiri. Beli dengan hadiah misi. |
+| 🌅 **20 misi, 7 cuaca** | Cerah, berawan, kabut, senja, badai, malam, dan badai malam. Ada paus, camar, ikan, kota, dan pegunungan di sekitarmu. |
+| 📱 **Nyaman di HP** | Tuas gas geser, tombol kemudi besar, tampilan rapi di posisi tegak maupun mendatar. |
+
+<p align="center">
+  <img src="docs/preview/penyelamatan.jpg" alt="Mendekati korban yang mengapung untuk dievakuasi" width="49%">
+  <img src="docs/preview/teropong.jpg" alt="Mencari korban dengan teropong" width="49%">
+</p>
+
+<p align="center">
+  <img src="docs/preview/menu-misi.jpg" alt="Menu pilih misi dengan peta taktis" width="49%">
+  <img src="docs/preview/pilih-kapal.jpg" alt="Menu pilih kapal" width="49%">
+</p>
+
+### Di HP
+
+<p align="center">
+  <img src="docs/preview/hp-mendatar.jpg" alt="Tampilan HP posisi mendatar" height="300">
+  <img src="docs/preview/hp-tegak.jpg" alt="Tampilan HP posisi tegak" height="300">
+</p>
+
+## ▶ Main sekarang (tanpa instal)
+
 **https://arnamaku.github.io/sar-patrol/**
 
-Bisa dimainkan langsung di browser (Chrome, Edge, Firefox, Safari) di laptop maupun ponsel, dan bisa dipasang seperti aplikasi:
-- **Android / Windows / Linux / Mac (Chrome atau Edge):** buka alamat di atas → menu ⋮ → **Instal aplikasi**.
+Jalan di Chrome, Edge, Firefox, dan Safari, di laptop maupun HP. Supaya terasa seperti aplikasi:
+- **Android, Windows, Linux, Mac (Chrome atau Edge):** buka alamat di atas → menu ⋮ → **Instal aplikasi**.
 - **iPhone / iPad (Safari):** tombol **Bagikan** → **Tambahkan ke Layar Utama**.
 
 ## ⬇ Unduh aplikasi
-Buka halaman **[Releases](../../releases/latest)** lalu pilih sesuai perangkat:
+
+Buka **[Releases terbaru](../../releases/latest)**, lalu pilih file sesuai perangkat:
 
 | Perangkat | File |
 |---|---|
-| Windows | `SAR-Patrol-Setup-x.y.z.exe` (installer) atau `SAR-Patrol-x.y.z.exe` (portable) |
-| macOS | `SAR-Patrol-x.y.z.dmg` |
-| Linux | `SAR-Patrol-x.y.z.AppImage` atau `.deb` |
-| Android | `sar-patrol-x.y.z.apk` |
+| 🪟 Windows | `SAR-Patrol-Setup-x.y.z.exe` (installer) atau `SAR-Patrol-x.y.z.exe` (portable, tanpa instal) |
+| 🍎 macOS | `SAR-Patrol-x.y.z.dmg` |
+| 🐧 Linux | `SAR-Patrol-x.y.z.AppImage` atau `SAR-Patrol-x.y.z.deb` |
+| 🤖 Android | `sar-patrol-x.y.z.apk` |
 
-Semua aplikasi memperbarui dirinya otomatis saat ada versi baru.
+Aplikasi memuat versi terbaru secara otomatis, jadi kamu tidak perlu mengunduh ulang setiap ada pembaruan.
 
-## Fitur
-- 20 misi penyelamatan dengan cuaca cerah, kabut, senja, badai dan malam
-- 4 kapal (Patroli 14 m, RIB, Jet Ski + sled, Kapal 32 m) yang dibeli dengan hadiah misi, plus unit baru yang segera hadir
-- Ombak Gerstner tanpa batas yang bisa membalikkan kapal, radar, radio HT bersuara, peta taktis setiap misi
-- Paus, camar, ikan, kota dan pegunungan
+> **Catatan:** aplikasinya belum ditandatangani resmi. Windows mungkin menampilkan *SmartScreen* (pilih **Info lainnya → Tetap jalankan**). Di macOS, klik kanan aplikasi lalu pilih **Buka**. Di Android, izinkan pemasangan dari sumber ini. Kalau APK versi baru menolak dipasang di atas versi lama, hapus dulu versi lamanya.
 
-## Kontrol
-`W`/`S` gas · `A`/`D` kemudi · `X` netral · `C` kamera · `R` radar · `L` lampu sorot · `+`/`−` zoom · `P` jeda. Di ponsel tersedia tombol sentuh.
+## 🎮 Kontrol
+
+| Aksi | Keyboard | HP |
+|---|---|---|
+| Gas maju / mundur | `W` / `S` | Geser tuas di kiri bawah (ketuk dua kali = netral) |
+| Kemudi | `A` / `D` | Tombol ◀ ▶ di kanan bawah |
+| Netral | `X` | Ketuk dua kali tuas |
+| Teropong | `B` | Tombol teropong |
+| Ganti kamera | `C` | — |
+| Zoom radar / kamera | `R`, `+` / `−` | Tombol + / − |
+| Lampu sorot | `L` | — |
+| Menu | `Esc` / `P` | Tombol ☰ |
+
+## 💻 Kebutuhan
+
+Browser modern dengan WebGL 2 (hampir semua HP dan laptop sejak 2018). Kalau terasa berat, pilih **Pengaturan → Kualitas grafis → Ringan**.
 
 ---
-Pustaka [three.js](https://threejs.org) (MIT) disertakan di `web/vendor/three/`.
+
+<sub>Pustaka [three.js](https://threejs.org) (lisensi MIT) disertakan di `web/vendor/three/`.</sub>

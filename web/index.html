@@ -457,7 +457,7 @@ const COMPASS=['utara','timur laut','timur','tenggara','selatan','barat daya','b
 const compassName=b=>COMPASS[Math.round(((b%360)+360)%360/45)%8];
 
 /* ================= SAVE ================= */
-const APP_VERSION='0.0.4';
+const APP_VERSION='0.0.5';
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 let SAVE={best:{},boat:'patrol',mission:0,vol:.8,rvol:.9,voice:1,gfx:1,helm:1,intro:1,cine:1,autoUpd:1,introSeen:0,cineSeen:{}};
 try{const s=JSON.parse(localStorage.getItem('sarpatrol.v1')||'null');if(s)SAVE=Object.assign(SAVE,s);}catch(e){}
@@ -2347,6 +2347,7 @@ body.mob .inst .thr,body.mob .inst .rud,body.mob .inst .row.sm,body.mob #waveTxt
 body.mob #wavec{width:74px;height:30px}body.mob #roll{width:74px;height:28px}
 body.mob #ht{top:auto;bottom:calc(8px + env(safe-area-inset-bottom));left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 290px);padding:5px 10px 6px;border-radius:10px;background:rgba(6,22,16,.82)}
 body.mob #ht .who{font-size:9.5px}body.mob #ht p{font-size:11.5px;line-height:1.32;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+body.mob:not(.port) #ht{left:calc(96px + env(safe-area-inset-left));right:calc(184px + env(safe-area-inset-right));transform:none;width:auto;max-width:none}
 body.mob #toast{top:30%;font-size:14px;padding:6px 14px}body.mob #notice{top:28%;padding:10px 30px}
 body.mob #evac{transform:scale(.8)}
 
