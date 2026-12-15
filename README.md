@@ -84,9 +84,17 @@ Aplikasi memuat versi terbaru secara otomatis, jadi kamu tidak perlu mengunduh u
 | Lampu sorot | `L` | — |
 | Menu | `Esc` / `P` | Tombol ☰ |
 
-## 💻 Kebutuhan
+## 💻 Kebutuhan perangkat
 
-Browser modern dengan WebGL 2 (hampir semua HP dan laptop sejak 2018). Kalau terasa berat, pilih **Pengaturan → Kualitas grafis → Ringan**.
+Game memilih kualitas grafis **otomatis** sesuai kartu grafis perangkatmu, lalu menurunkannya sendiri kalau permainan terasa berat. Kamu juga bisa memilih sendiri di **Pengaturan → Kualitas grafis** (Rendah · Sedang · Tinggi · Ekstrem) dan **Batas FPS** (30 atau 60).
+
+| | Rendah (±30 FPS) | Sedang | Tinggi (±60 FPS) | Ekstrem |
+|---|---|---|---|---|
+| **PC / laptop** | Intel HD 4600 (Core i5 gen-4), RAM 8 GB | Intel UHD 620 / Radeon Vega 8 | GTX 1050 Ti / RX 560 / Iris Xe | RTX 3060 / RX 6700 ke atas |
+| **Android** | RAM 3–4 GB, Snapdragon 6xx / Helio G | Snapdragon 720G–778G / Helio G90 | Snapdragon 8 Gen 1 ke atas | — |
+| **iPhone / iPad** | iPhone 8 / XR | iPhone 11–12 | iPhone 13 ke atas | iPad M1 ke atas |
+
+Wajib browser dengan **WebGL 2** (Chrome, Edge, Firefox, Safari versi terbaru). Angka di tabel adalah perkiraan. Kalau masih tersendat: pilih **Rendah** + **30 FPS**, tutup tab lain, dan colokkan charger di laptop.
 
 ---
 

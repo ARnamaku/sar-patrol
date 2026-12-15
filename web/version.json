@@ -1,1 +1,1 @@
-{"version":"0.0.8","notes":"Pembaruan keamanan: kebijakan keamanan konten di situs, aplikasi desktop dan Android dikunci ke alamat game, Electron terbaru, APK siap ditandatangani kunci tetap, checksum SHA-256 untuk setiap rilis."}
+{"version":"0.0.9","notes":"Grafis otomatis sesuai perangkat + pilihan Rendah, Sedang, Tinggi, Ekstrem dan batas 30/60 FPS. Mode Rendah jauh lebih ringan untuk laptop lama dan HP kelas menengah. Penghitung FPS di Pengaturan."}
