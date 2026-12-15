@@ -1,1 +1,1 @@
-{"version":"0.0.3","notes":"Profil kapten (nama + avatar) dipanggil lewat HT, kartu kapten di pojok kiri atas, menu hamburger (lanjut, ulangi, pengaturan, kembali ke menu), tombol tutup teropong, perbaikan garis di langit dan kamera menembus dermaga."}
+{"version":"0.0.4","notes":"Tata letak HP baru (tegak dan mendatar): tuas gas geser, tombol kemudi besar, HUD rapi. Grafik lebih tajam: resolusi render tidak lagi turun drastis, efek penajaman, bloom dan vignette lebih ringan. Kamera tidak lagi berada di atas daratan saat start."}

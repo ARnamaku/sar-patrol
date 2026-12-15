@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' aria-hidden='true'%3E%3Cdefs%3E%3ClinearGradient id='lgO' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8b3d'/%3E%3Cstop offset='1' stop-color='%23e2420a'/%3E%3C/linearGradient%3E%3ClinearGradient id='lgS' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231d6f93'/%3E%3Cstop offset='1' stop-color='%23062634'/%3E%3C/linearGradient%3E%3CclipPath id='lgC'%3E%3Ccircle cx='60' cy='60' r='29'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx='60' cy='60' r='57' fill='%2306121a' stroke='%23ff5f14' stroke-width='2.5'/%3E%3Ccircle cx='60' cy='60' r='41' fill='none' stroke='%23f4f6f7' stroke-width='15'/%3E%3Ccircle cx='60' cy='60' r='41' fill='none' stroke='url(%23lgO)' stroke-width='15' stroke-dasharray='32.2 32.2' transform='rotate(-22.5 60 60)'/%3E%3Ccircle cx='60' cy='60' r='41' fill='none' stroke='rgba(0,0,0,.25)' stroke-width='1'/%3E%3Cg clip-path='url(%23lgC)'%3E%3Crect x='25' y='25' width='70' height='70' fill='url(%23lgS)'/%3E%3Cpath d='M38 64h44l-5 8H43z' fill='%23ff5f14'/%3E%3Cpath d='M47 64v-8h16l5 8z' fill='%23f4f6f7'/%3E%3Cpath d='M58 56v-7h2v7z' fill='%23f4f6f7'/%3E%3Cpath d='M26 74c6-4 10 3 17 0s11-4 17 0 11 4 17 0 11-4 18 0v22H26z' fill='%230a3446'/%3E%3Cpath d='M26 74c6-4 10 3 17 0s11-4 17 0 11 4 17 0 11-4 18 0' fill='none' stroke='%237fd8ff' stroke-width='2'/%3E%3C/g%3E%3Ctext x='60' y='14.5' text-anchor='middle' font-family='Chakra Petch,sans-serif' font-weight='700' font-size='8' fill='%23ff5f14' letter-spacing='2'%3ESAR%3C/text%3E%3C/svg%3E">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <title>SAR Patrol: Misi Samudra</title>
 <meta name="claude:search" content="Game 3D penyelamatan laut di browser: pilih kapal SAR, pilih satu dari sepuluh misi, berangkat dari dermaga dan evakuasi korban yang berenang dengan pelampung di tengah ombak. Ombak bisa membalikkan kapal, ada radar pelacak korban dan suara radio HT. Mirip simulator kapal atau game rescue boat.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -348,8 +348,8 @@ kbd{font:600 13px "Chakra Petch";min-width:30px;text-align:center;padding:3px 7p
    <div class="row"><span>Kemudi</span><b id="rudV">0°</b></div><div class="rud"><i id="rudBar"></i></div>
    <div class="row sm"><span id="rpmV">0 rpm</span><span id="rotV">ROT 0°/mnt</span></div></div>
  </div>
- <div id="tL" class="touch hide"><button data-k="KeyW" aria-label="Gas naik">▲</button><button data-k="KeyS" aria-label="Gas turun">▼</button></div>
- <div id="tR" class="touch hide"><button data-k="KeyA" aria-label="Kemudi kiri">◀</button><button data-k="KeyD" aria-label="Kemudi kanan">▶</button></div>
+ <div id="tL" class="touch hide"><div id="lever" role="slider" aria-label="Tuas gas" aria-valuemin="-50" aria-valuemax="100" aria-valuenow="0"><span class="lt">MAJU</span><div class="trk"><i class="zero"></i><i class="fill" id="levFill"></i><b id="knob"><em id="levV">0%</em></b></div><span class="lb">MUNDUR</span></div></div>
+ <div id="tR" class="touch hide"><span class="cap">KEMUDI</span><div class="steer"><button data-k="KeyA" aria-label="Kemudi kiri"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button data-k="KeyD" aria-label="Kemudi kanan"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
 </div>
 
 <!-- ===== DIALOGS ===== -->
@@ -457,7 +457,7 @@ const COMPASS=['utara','timur laut','timur','tenggara','selatan','barat daya','b
 const compassName=b=>COMPASS[Math.round(((b%360)+360)%360/45)%8];
 
 /* ================= SAVE ================= */
-const APP_VERSION='0.0.3';
+const APP_VERSION='0.0.4';
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 let SAVE={best:{},boat:'patrol',mission:0,vol:.8,rvol:.9,voice:1,gfx:1,helm:1,intro:1,cine:1,autoUpd:1,introSeen:0,cineSeen:{}};
 try{const s=JSON.parse(localStorage.getItem('sarpatrol.v1')||'null');if(s)SAVE=Object.assign(SAVE,s);}catch(e){}
@@ -466,7 +466,8 @@ const store=()=>{try{localStorage.setItem('sarpatrol.v1',JSON.stringify(SAVE));}
 /* ================= RENDERER ================= */
 const app=document.getElementById('app');
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,SAVE.gfx?1.5:1));
+const IS_MOB=matchMedia('(pointer:coarse)').matches;const PRMAX=()=>Math.min(devicePixelRatio,SAVE.gfx?(IS_MOB?2:1.75):1.25),PRMIN=()=>Math.min(devicePixelRatio,SAVE.gfx?1:.85);
+renderer.setPixelRatio(PRMAX());
 renderer.setSize(innerWidth,innerHeight);
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.shadowMap.enabled=!!SAVE.gfx;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -480,12 +481,13 @@ const hemi=new THREE.HemisphereLight(0xbfd8ff,0x1a2a30,1);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffffff,2);scene.add(sun);scene.add(sun.target);
 sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:400});sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;
 let composer=null,bloom=null;
-function setupComposer(){composer=null;if(!SAVE.gfx||!PP.EffectComposer)return;try{composer=new PP.EffectComposer(renderer,new THREE.WebGLRenderTarget(innerWidth*renderer.getPixelRatio(),innerHeight*renderer.getPixelRatio(),{type:THREE.HalfFloatType,samples:renderer.capabilities.isWebGL2?4:0}));composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);composer.addPass(new PP.RenderPass(scene,camera));
+function setTexel(){if(grade){const r=renderer.getPixelRatio();grade.uniforms.uTexel.value.set(1/(innerWidth*r),1/(innerHeight*r));}}
+function setupComposer(){composer=null;if(!SAVE.gfx||!PP.EffectComposer)return;try{composer=new PP.EffectComposer(renderer,new THREE.WebGLRenderTarget(innerWidth*renderer.getPixelRatio(),innerHeight*renderer.getPixelRatio(),{type:THREE.HalfFloatType,samples:renderer.capabilities.isWebGL2?(IS_MOB?2:4):0}));composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);composer.addPass(new PP.RenderPass(scene,camera));
  if(PP.ShaderPass)composer.addPass(new PP.ShaderPass({uniforms:{tDiffuse:{value:null}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D tDiffuse;varying vec2 vUv;void main(){vec4 c=texture2D(tDiffuse,vUv);c.rgb=min(c.rgb,vec3(40.));if(any(isnan(c.rgb)))c.rgb=vec3(0.);gl_FragColor=c;}'}));
- bloom=new PP.UnrealBloomPass(new THREE.Vector2(innerWidth*.5,innerHeight*.5),.3,.55,.9);composer.addPass(bloom);composer.addPass(new PP.OutputPass());
- if(PP.ShaderPass){grade=new PP.ShaderPass({uniforms:{tDiffuse:{value:null},uSat:{value:1.12},uCon:{value:1.08},uVig:{value:.55},uLift:{value:new THREE.Vector3(-.01,.0,.015)},uGain:{value:new THREE.Vector3(1.03,1.0,.97)}},
+ bloom=new PP.UnrealBloomPass(new THREE.Vector2(innerWidth*.5,innerHeight*.5),.22,.32,.92);composer.addPass(bloom);composer.addPass(new PP.OutputPass());
+ if(PP.ShaderPass){grade=new PP.ShaderPass({uniforms:{tDiffuse:{value:null},uTexel:{value:new THREE.Vector2(1/innerWidth,1/innerHeight)},uSharp:{value:.42},uSat:{value:1.12},uCon:{value:1.08},uVig:{value:.32},uLift:{value:new THREE.Vector3(-.01,.0,.015)},uGain:{value:new THREE.Vector3(1.03,1.0,.97)}},
   vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:'uniform sampler2D tDiffuse;uniform float uSat,uCon,uVig;uniform vec3 uLift,uGain;varying vec2 vUv;void main(){vec4 t=texture2D(tDiffuse,vUv);vec3 c=t.rgb;float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,uSat+(1.-uSat)*smoothstep(.85,1.,l));c=(c-.5)*uCon+.5;c=c*mix(vec3(1.),uGain,l)+uLift*(1.-l);vec2 d=vUv-.5;c*=1.-dot(d,d)*uVig;gl_FragColor=vec4(clamp(c,0.,1.),t.a);}'});composer.addPass(grade);applyGrade();}
+  fragmentShader:'uniform sampler2D tDiffuse;uniform vec2 uTexel;uniform float uSharp,uSat,uCon,uVig;uniform vec3 uLift,uGain;varying vec2 vUv;void main(){vec4 t=texture2D(tDiffuse,vUv);vec3 c=t.rgb;vec3 nb=texture2D(tDiffuse,vUv+vec2(uTexel.x,0.)).rgb+texture2D(tDiffuse,vUv-vec2(uTexel.x,0.)).rgb+texture2D(tDiffuse,vUv+vec2(0.,uTexel.y)).rgb+texture2D(tDiffuse,vUv-vec2(0.,uTexel.y)).rgb;vec3 hp=c-nb*.25;float mxc=max(max(c.r,c.g),c.b);c=max(c+clamp(hp,-.08,.08)*uSharp*4.*(1.-smoothstep(.75,1.,mxc)),0.);float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,uSat+(1.-uSat)*smoothstep(.85,1.,l));c=(c-.5)*uCon+.5;c=c*mix(vec3(1.),uGain,l)+uLift*(1.-l);vec2 d=vUv-.5;c*=1.-dot(d,d)*uVig;gl_FragColor=vec4(clamp(c,0.,1.),t.a);}'});composer.addPass(grade);applyGrade();setTexel();}
  }catch(e){composer=null;}}
 let grade=null;
 const GRADE={cerah:[1.2,1.15,.55,[-.008,0,.012],[1.04,1.0,.95]],berawan:[1.08,1.12,.6,[-.005,0,.01],[1,1,1]],kabut:[.96,1.02,.45,[0,0,0],[1,1,1.01]],senja:[1.22,1.16,.65,[-.01,-.005,.02],[1.07,.99,.9]],badai:[1.0,1.16,.7,[-.01,0,.01],[.98,1,1.03]],malam:[1.02,1.12,.75,[-.01,-.004,.012],[.96,1,1.05]],badaimalam:[1.0,1.12,.8,[-.01,0,.012],[.96,1,1.05]]};
@@ -1834,7 +1836,7 @@ function drawMissionMap(cv,m){if(!cv)return;const r=cv.getBoundingClientRect(),d
  const vg=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.7);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');x.fillStyle=vg;x.fillRect(0,0,W,H);}
 
 function renderSum(){const m=MISSIONS[G.mi];$('startSum').innerHTML=`<b>${esc(G.boatDef.name)}</b> · Misi ${G.mi+1}: <b>${esc(m.name)}</b> · kesulitan ${m.diff}/5`;}
-function showMenu(){if(!SAVE.cap)setTimeout(()=>{if(!SAVE.cap)openProfile(true);},250);refreshCaptain();endCine();if(G.binoc)toggleBinoc(false);G.misPicked=false;G.menuTab='missions';G.state='menu';setTimeout(showUpdBar,600);menu.classList.remove('hide');showHUD(false);$('result').classList.add('hide');$('pause').classList.add('hide');renderShips();renderMissions();renderSum();
+function showMenu(){if(G.boat)G.boat.visible=true;if(!SAVE.cap)setTimeout(()=>{if(!SAVE.cap)openProfile(true);},250);refreshCaptain();endCine();if(G.binoc)toggleBinoc(false);G.misPicked=false;G.menuTab='missions';G.state='menu';setTimeout(showUpdBar,600);menu.classList.remove('hide');showHUD(false);$('result').classList.add('hide');$('pause').classList.add('hide');renderShips();renderMissions();renderSum();
  startMission(G.mi,false);goTab('missions');setStep(1);renderWallet();RADIO.q.length=0;htEl.style.opacity=0;try{speechSynthesis.cancel();}catch(e){}}
 function showHUD(v){hud.classList.toggle('hide',!v);if(v){menu.classList.add('hide');sizeCanvases();}}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='ships'&&!G.misPicked){toast('Pilih misi dulu, lalu tekan Lanjut',1.8);return;}G.menuTab=b.dataset.tab;if(b.dataset.tab==='ships'){renderShips();setStep(2);}else if(b.dataset.tab==='missions')setStep(1);document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));['ships','missions','controls','settings'].forEach(t=>$('tab-'+t).classList.toggle('hide',t!==b.dataset.tab));});
@@ -1848,7 +1850,7 @@ $('vMaster').value=SAVE.vol;$('vRadio').value=SAVE.rvol;$('voiceOn').value=SAVE.
 $('vMaster').oninput=e=>{SAVE.vol=+e.target.value;if(AU.master)AU.master.gain.value=SAVE.vol;store();};
 $('vRadio').oninput=e=>{SAVE.rvol=+e.target.value;if(AU.radio)AU.radio.gain.value=SAVE.rvol;store();};
 $('voiceOn').onchange=e=>{SAVE.voice=+e.target.value;store();};
-$('gfx').onchange=e=>{SAVE.gfx=+e.target.value;store();renderer.setPixelRatio(Math.min(devicePixelRatio,SAVE.gfx?1.5:1));renderer.shadowMap.enabled=!!SAVE.gfx;setupComposer();scene.traverse(o=>{if(o.material)o.material.needsUpdate=true;});};
+$('gfx').onchange=e=>{SAVE.gfx=+e.target.value;store();PERF.r=PRMAX();renderer.setPixelRatio(PERF.r);renderer.shadowMap.enabled=!!SAVE.gfx;setupComposer();scene.traverse(o=>{if(o.material)o.material.needsUpdate=true;});};
 function pause(on){if(G.state!=='play'&&G.state!=='paused')return;G.state=on?'paused':'play';$('pause').classList.toggle('hide',!on);$('pauseInfo').textContent=`Misi ${G.mi+1}: ${MISSIONS[G.mi].name} · ${G.delivered}/${G.total} korban tiba · sisa ${fmtT(G.time)}`;
  if(AU.ctx){on?AU.ctx.suspend():AU.ctx.resume();}try{on?speechSynthesis.pause():speechSynthesis.resume();}catch(e){}}
 
@@ -1942,6 +1944,20 @@ cv.addEventListener('pointermove',e=>{if(!pins.has(e.pointerId))return;pins.set(
 const pinEnd=e=>{pins.delete(e.pointerId);if(pins.size<2)pinD=0;};cv.addEventListener('pointerup',pinEnd);cv.addEventListener('pointercancel',pinEnd);
 $('zBin').onclick=()=>toggleBinoc();$('zIn').onclick=()=>camZoom(-1,.18);$('zOut').onclick=()=>camZoom(1,.18);
 if(matchMedia('(pointer:coarse)').matches){$('tL').classList.remove('hide');$('tR').classList.remove('hide');}
+/* touch throttle lever: top = full ahead, 1/3 from bottom = neutral (snaps), bottom = half astern; double-tap = neutral */
+const LEV={on:false,v:0,id:null,lastTap:0};
+function levFromY(y){const t=$('lever').querySelector('.trk').getBoundingClientRect();const k=clamp((t.bottom-y)/t.height,0,1);let v=k<1/3?(k-1/3)*1.5:(k-1/3)*1.5;if(Math.abs(v)<.06)v=0;return clamp(v,-.5,1);}
+$('lever').addEventListener('pointerdown',e=>{e.preventDefault();const now=performance.now();if(now-LEV.lastTap<300){G.thr=0;LEV.v=0;LEV.lastTap=0;tone(700,.04,.06);return;}LEV.lastTap=now;LEV.on=true;LEV.id=e.pointerId;$('lever').setPointerCapture(e.pointerId);LEV.v=levFromY(e.clientY);});
+$('lever').addEventListener('pointermove',e=>{if(LEV.on&&e.pointerId===LEV.id){const v=levFromY(e.clientY);if((v===0)!==(LEV.v===0)&&navigator.vibrate)navigator.vibrate(12);LEV.v=v;}});
+['pointerup','pointercancel'].forEach(ev=>$('lever').addEventListener(ev,e=>{if(e.pointerId===LEV.id){LEV.on=false;LEV.id=null;}}));
+function drawLever(){const v=G.thr,k=v/1.5+1/3;const kn=$('knob');kn.style.bottom=`calc(${(k*100).toFixed(1)}% - 17px)`;const f=$('levFill');const z=1/3*100;
+ if(v>=0){f.style.bottom=z+'%';f.style.height=(k*100-z).toFixed(1)+'%';f.style.background='linear-gradient(0deg,rgba(255,95,20,.35),#ff7a33)';}else{f.style.bottom=(k*100).toFixed(1)+'%';f.style.height=(z-k*100).toFixed(1)+'%';f.style.background='linear-gradient(0deg,#4fb3ff,rgba(79,179,255,.35))';}
+ $('levV').textContent=(v===0?'N':Math.round(v*100)+'%');$('lever').setAttribute('aria-valuenow',Math.round(v*100));}
+/* layout mode: phone landscape / portrait */
+function baseFov(){return document.body.classList.contains('port')?72:55;}
+function layoutMode(){const mob=IS_MOB||innerWidth<760||innerHeight<520;document.body.classList.toggle('mob',mob);document.body.classList.toggle('port',mob&&innerHeight>innerWidth*1.05);
+ if(!G.binoc&&!(G.cam&&G.cam.mode===2)){camera.fov=baseFov();camera.updateProjectionMatrix();}}
+layoutMode();addEventListener('resize',()=>{layoutMode();setTexel();setTimeout(sizeCanvases,50);});addEventListener('orientationchange',()=>setTimeout(()=>{layoutMode();sizeCanvases();},250));
 document.querySelectorAll('.touch button').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{keys[k]=true;e.preventDefault();});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false));});
 $('introSkip').onclick=e=>{e.stopPropagation();endIntro();};
 addEventListener('resize',()=>{if(G.state==='menu'&&$('mapC'))drawMissionMap($('mapC'),MISSIONS[G.mi]);miMat.uniforms.uScale.value=innerHeight*.9;slMat.uniforms.uScale.value=innerHeight*.9;slMat.uniforms.uRes.value.set(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);if(composer)composer.setSize(innerWidth,innerHeight);sizeCanvases();});
@@ -2020,7 +2036,7 @@ function simBoat(dt){
  const playing=G.state==='play';
  // ===== controls: engine telegraph + helm (simulator style) =====
  const ctl=playing&&!G.capsized&&!(G.cine>0);
- if(ctl){if(keys.KeyW||keys.ArrowUp)G.thr=Math.min(1,G.thr+dt*.55);if(keys.KeyS||keys.ArrowDown)G.thr=Math.max(-.5,G.thr-dt*.75);}
+ if(ctl){if(keys.KeyW||keys.ArrowUp)G.thr=Math.min(1,G.thr+dt*.55);if(keys.KeyS||keys.ArrowDown)G.thr=Math.max(-.5,G.thr-dt*.75);if(LEV.on)G.thr=LEV.v;}
  if(G.capsized)G.thr=0;
  const rMax=B.rudMax*Math.PI/180;
  const helm=ctl?((keys.KeyA||keys.ArrowLeft?1:0)-(keys.KeyD||keys.ArrowRight?1:0)):0;
@@ -2183,6 +2199,8 @@ function updateCamera(dt){
  if(G.state==='menu'&&G.menuTab==='ships'){pitch=.17;dist=B.len*1.05+6.5;const wide=innerWidth>820;if(wide){const k=dist*.36;tx-=Math.cos(yaw)*k;tz+=Math.sin(yaw)*k;}else{ty+=dist*.18;}}
  if(C.mode===2&&G.state==='play'){const U=G.boat.userData.U;tmpV.set(U.driver[0],U.driver[1]+1.9,U.driver[2]+.3);G.boat.userData.model.localToWorld(tmpV);camera.position.copy(tmpV);
   const look=tmpV.clone().add(new THREE.Vector3(Math.sin(G.h+C.yaw*.6),-.08,Math.cos(G.h+C.yaw*.6)));camera.up.set(Math.sin(G.roll)*.0,1,0);camera.lookAt(look);return;}
+ const camBlk=(x,z)=>z>SHORE-2.5||(Math.abs(x)<8.2&&z>SHORE-94)||(Math.abs(Math.abs(x)-150)<11&&z>-75);
+ if(G.state==='play'){let n=0;while(n<10&&dist>4.5&&camBlk(tx+Math.sin(yaw)*Math.cos(pitch)*dist,tz+Math.cos(yaw)*Math.cos(pitch)*dist)){dist*=.86;n++;}if(n)pitch=Math.max(pitch,.42);}
  const want=new THREE.Vector3(tx+Math.sin(yaw)*Math.cos(pitch)*dist,ty+Math.sin(pitch)*dist,tz+Math.cos(yaw)*Math.cos(pitch)*dist);
  const wh=heightAt(want.x,want.z)+2;if(want.y<wh)want.y=wh;
  {let fl=-99;if(Math.abs(want.x)<8.5&&want.z>SHORE-95)fl=5.8;if(want.z>SHORE-2)fl=Math.max(fl,4.6);if(Math.abs(Math.abs(want.x)-150)<12&&want.z>-75)fl=Math.max(fl,7);if(want.y<fl)want.y=fl;}
@@ -2191,8 +2209,8 @@ function updateCamera(dt){
 let lastHudT=0;
 /* binoculars */
 const BIN={yaw:0,pitch:-.02,fov:12,lock:0};
-function toggleBinoc(force){const on=force!==undefined?force:!G.binoc;if(on&&G.state!=='play')return;G.binoc=on;$('binoc').classList.toggle('hide',!on);hud.classList.toggle('binoc',on);$('zBin').classList.toggle('pri',on);
- if(on){BIN.yaw=wrapPi(G.cam.yaw+(G.cam.mode===2?0:Math.PI));if(Math.abs(BIN.yaw)>2.8)BIN.yaw=0;BIN.pitch=-.02;tone(1800,.03,.05);}else{camera.fov=55;camera.updateProjectionMatrix();$('bTags').innerHTML='';}}
+function toggleBinoc(force){const on=force!==undefined?force:!G.binoc;if(on&&G.state!=='play')return;G.binoc=on;if(G.boat)G.boat.visible=!on;$('binoc').classList.toggle('hide',!on);hud.classList.toggle('binoc',on);$('zBin').classList.toggle('pri',on);
+ if(on){BIN.yaw=wrapPi(G.cam.yaw+(G.cam.mode===2?0:Math.PI));if(Math.abs(BIN.yaw)>2.8)BIN.yaw=0;BIN.pitch=-.02;tone(1800,.03,.05);}else{camera.fov=baseFov();camera.updateProjectionMatrix();$('bTags').innerHTML='';}}
 function visRange(){const k=G.envKey;return {cerah:1600,berawan:1100,senja:900,kabut:230,badai:520,malam:380,badaimalam:260}[k]||900;}
 const _bv=new THREE.Vector3();
 function binocCam(dt){const B=G.boatDef,h=G.h+BIN.yaw;if(keys.KeyQ)BIN.yaw+=dt*.5*BIN.fov/14;if(keys.KeyE)BIN.yaw-=dt*.5*BIN.fov/14;
@@ -2211,7 +2229,8 @@ function binocCam(dt){const B=G.boatDef,h=G.h+BIN.yaw;if(keys.KeyQ)BIN.yaw+=dt*.
   showNotice('KORBAN TERLIHAT',`Korban ${best.id} · arah ${String(brg).padStart(3,'0')}° · ${Math.round(Math.hypot(best.rx-G.x,best.rz-G.z))} m`,false,3);radio(`Pos SAR, ${G.boatDef.call}. Kontak visual korban nomor ${best.id}, arah ${brg} derajat, jarak ${Math.round(Math.hypot(best.rx-G.x,best.rz-G.z))} meter. Kami menuju lokasi.`,G.boatDef.call.toUpperCase());tone(1400,.06,.08);tone(1900,.08,.08,.08);}}
  else BIN.lock=0;}
 function showNotice(t,s,bad,dur=4){const n=$('notice');$('noticeT').textContent=t;$('noticeS').textContent=s||'';n.classList.toggle('bad',!!bad);n.classList.remove('hide');n.style.animation='none';void n.offsetWidth;n.style.animation='';clearTimeout(showNotice.t);showNotice.t=setTimeout(()=>n.classList.add('hide'),dur*1000);}
-function updateHUD(info){
+function updateHUD(){if(document.body.classList.contains('mob'))drawLever();updateHUD0.apply(null,arguments);}
+function updateHUD0(info){
  const B=G.boatDef,tg=nearestTarget();const d=Math.hypot(tg.x-G.x,tg.z-G.z);
  $('tDist').textContent=d>=1000?(d/1000).toFixed(2).replace('.',',')+' km':Math.round(d)+' m';$('tName').textContent=tg.name;
  const rb=bearingOf(tg.x-G.x,tg.z-G.z)-boatBearing();$('tArrow').firstChild.style.transform=`rotate(${rb}rad)`;
@@ -2239,13 +2258,13 @@ function updateHUD(info){
 
 /* ================= LOOP ================= */
 let prev=performance.now();
-const PERF={acc:0,n:0,r:Math.min(devicePixelRatio,SAVE.gfx?1.5:1)};
+const PERF={acc:0,n:0,r:PRMAX(),low:0};
 function frame(now){
  requestAnimationFrame(frame);
  let dt=Math.min(.05,(now-prev)/1000);prev=now;
  // dynamic resolution: keep the game smooth on weaker GPUs
- {const P=PERF;P.acc+=dt;P.n++;if(P.acc>2){const fps=P.n/P.acc;P.acc=0;P.n=0;const mx=Math.min(devicePixelRatio,SAVE.gfx?1.5:1);let r=P.r;
-  if(fps<44&&r>.6)r=Math.max(.6,r-.15);else if(fps>57&&r<mx)r=Math.min(mx,r+.1);if(r!==P.r){P.r=r;renderer.setPixelRatio(r);if(composer)composer.setPixelRatio?composer.setPixelRatio(r):0;if(composer)composer.setSize(innerWidth,innerHeight);}}}
+ {const P=PERF;P.acc+=dt;P.n++;if(P.acc>2){const fps=P.n/P.acc;P.acc=0;P.n=0;const mx=PRMAX(),mn=PRMIN();let r=P.r;
+  if(fps<30)P.low++;else P.low=0;if(P.low>=2&&r>mn){r=Math.max(mn,r-.15);P.low=0;}else if(fps>52&&r<mx)r=Math.min(mx,r+.1);if(r!==P.r){P.r=r;renderer.setPixelRatio(r);setTimeout(setTexel,0);if(composer)composer.setPixelRatio?composer.setPixelRatio(r):0;if(composer)composer.setSize(innerWidth,innerHeight);}}}
  if(G.state==='paused'){draw();return;}
  G.t+=dt;SEA.time+=dt;skyU.uT.value=G.t;G.sweep=(G.sweep+dt*1.7)%(Math.PI*2);
  SEA.cam[0]=camera.position.x;SEA.cam[1]=camera.position.z;waveU.uCam.value.set(SEA.cam[0],SEA.cam[1]);waveU.uTime.value=SEA.time;waveU.uSet.value=setFactor(SEA.time);
@@ -2272,7 +2291,7 @@ function frame(now){
  updateCamera(dt);
  draw();
 }
-window.__G=G;window.__ENV=applyEnv;window.__INTRO=INTRO;window.__cam=camera;window.__R=renderer;window.__W=WORLD;window.__SC=scene;window.__FA=FAUNA;window.__END=(w,r)=>endMission(w,r);window.__WU=waveU;window.__BL=()=>bloom;Object.defineProperty(window,"__SEAFROM",{get:()=>SEA.from});
+window.__G=G;window.__BIN=BIN;window.__ENV=applyEnv;window.__INTRO=INTRO;window.__cam=camera;window.__R=renderer;window.__W=WORLD;window.__SC=scene;window.__FA=FAUNA;window.__END=(w,r)=>endMission(w,r);window.__WU=waveU;window.__BL=()=>bloom;Object.defineProperty(window,"__SEAFROM",{get:()=>SEA.from});
 bootFill.style.width='100%';
 bootMsg.textContent='Memuat model kapal 3D…';
 const BOAT_LOAD={};function ensureBoat(id){if(MODELS[id])return Promise.resolve();return BOAT_LOAD[id]||(BOAT_LOAD[id]=loadGLB(id).then(m=>{MODELS[id]=m;}).catch(e=>{console.warn('kapal',id,e);delete BOAT_LOAD[id];}));}
@@ -2290,5 +2309,65 @@ if(SAVE.introSeen)splashThenMenu();else introPress();requestAnimationFrame(frame
 setTimeout(()=>{$('boot').remove();},150);
 }
 </script>
+
+<style id="mobLayout">
+/* ===== phone layout (touch / small screens). body.mob = phone, body.port = portrait ===== */
+#lever{position:relative;width:74px;height:168px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;touch-action:none;user-select:none;-webkit-user-select:none;pointer-events:auto}
+#lever .lt,#lever .lb{font:700 8.5px "Chakra Petch";letter-spacing:.12em;color:rgba(255,255,255,.75);text-shadow:0 1px 3px #000}
+#lever .trk{position:relative;flex:1;width:20px;margin:4px 0;border-radius:12px;background:rgba(4,16,22,.72);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 2px 8px rgba(0,0,0,.6)}
+#lever .zero{position:absolute;left:-10px;right:-10px;bottom:33.33%;height:2px;background:rgba(255,255,255,.55);border-radius:2px}
+#lever .fill{position:absolute;left:2px;right:2px;border-radius:9px}
+#knob{position:absolute;left:50%;transform:translateX(-50%);width:62px;height:34px;border-radius:10px;background:linear-gradient(#2b3d47,#13232c);border:2px solid #ff7a33;box-shadow:0 4px 12px rgba(0,0,0,.55);display:grid;place-items:center;transition:bottom .06s linear}
+#knob em{font:700 12px "Chakra Petch";font-style:normal;color:#fff}
+#tR .cap{display:block;text-align:center;font:700 8.5px "Chakra Petch";letter-spacing:.14em;color:rgba(255,255,255,.75);margin-bottom:4px;text-shadow:0 1px 3px #000}
+#tR .steer{display:flex;gap:12px}
+#tR button svg{width:30px;height:30px}
+#tR{flex-direction:column}
+
+body.mob #tL{left:calc(8px + env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom));top:auto;right:auto}
+body.mob #tR{right:calc(10px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));top:auto;left:auto;gap:0}
+body.mob #tR button{width:74px;height:74px;border-radius:50%;background:rgba(6,22,30,.62);border:2px solid rgba(255,255,255,.22);color:#fff;touch-action:none}
+body.mob #tR button:active{background:rgba(255,95,20,.55);border-color:#ff7a33}
+body.mob #capCard{top:calc(6px + env(safe-area-inset-top));left:calc(6px + env(safe-area-inset-left));padding:3px 10px 3px 3px;gap:7px;border-radius:22px;max-width:160px}
+body.mob #capCard .av{width:32px;height:32px}body.mob #capCard small{font-size:7.5px}body.mob #capCard b{font-size:12.5px;max-width:110px}body.mob #capCard i{display:none}
+body.mob #pauseBtn{top:calc(6px + env(safe-area-inset-top));right:calc(6px + env(safe-area-inset-right));width:40px;height:40px;min-height:0;border-radius:12px}
+body.mob .top{top:calc(6px + env(safe-area-inset-top));left:50%;right:auto;transform:translateX(-50%);width:auto;max-width:calc(100% - 230px);gap:4px;flex-wrap:nowrap;justify-content:center}
+body.mob .top .box{padding:3px 8px;border-radius:9px;gap:5px;min-width:0}
+body.mob .top .box .v{font-size:14px;line-height:1.05;white-space:nowrap}body.mob .top .box .l{font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:74px}
+body.mob #tArrow{width:18px;height:18px}
+body.mob #misLbl{top:calc(48px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);max-width:52%;font-size:10.5px;padding:3px 10px}
+body.mob .radarbox{top:calc(48px + env(safe-area-inset-top));left:calc(6px + env(safe-area-inset-left));padding:3px;border-radius:10px}
+body.mob .radarbox .cap{font-size:7.5px;padding:0 2px 2px}body.mob #radar{width:84px;height:84px}
+body.mob #zoomBar{top:calc(158px + env(safe-area-inset-top));left:calc(6px + env(safe-area-inset-left));right:auto;bottom:auto;flex-direction:row;gap:5px}
+body.mob #zoomBar button{width:34px;height:34px;min-height:0;border-radius:9px;font-size:16px;padding:0}
+body.mob .inst{top:calc(52px + env(safe-area-inset-top));right:calc(6px + env(safe-area-inset-right));bottom:auto;left:auto;width:auto;flex-direction:row;align-items:flex-start;gap:4px}
+body.mob .inst .box{width:84px;padding:4px 5px 3px;gap:1px;border-radius:9px}
+body.mob .inst .row{font-size:7.5px}body.mob .inst .row b{font-size:9.5px}
+body.mob .inst .thr,body.mob .inst .rud,body.mob .inst .row.sm,body.mob #waveTxt,body.mob .inst .box:last-child .row:nth-of-type(n+2){display:none}
+body.mob #wavec{width:74px;height:30px}body.mob #roll{width:74px;height:28px}
+body.mob #ht{top:auto;bottom:calc(8px + env(safe-area-inset-bottom));left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 290px);padding:5px 10px 6px;border-radius:10px;background:rgba(6,22,16,.82)}
+body.mob #ht .who{font-size:9.5px}body.mob #ht p{font-size:11.5px;line-height:1.32;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+body.mob #toast{top:30%;font-size:14px;padding:6px 14px}body.mob #notice{top:28%;padding:10px 30px}
+body.mob #evac{transform:scale(.8)}
+
+/* portrait phone */
+body.port .top{top:calc(54px + env(safe-area-inset-top));left:6px;right:6px;transform:none;max-width:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+body.port .top .box{flex-direction:column;align-items:flex-start;gap:1px;padding:4px 6px}
+body.port .top .box>div{min-width:0;max-width:100%}
+body.port .top .box .v{font-size:13.5px}body.port .top .box .l{font-size:7.5px;max-width:100%}
+body.port #tArrow{display:none}
+body.port #misLbl{top:calc(104px + env(safe-area-inset-top));max-width:calc(100% - 20px)}
+body.port .radarbox{top:calc(134px + env(safe-area-inset-top))}body.port #radar{width:92px;height:92px}
+body.port #zoomBar{top:calc(252px + env(safe-area-inset-top))}
+body.port .inst{top:calc(134px + env(safe-area-inset-top));flex-direction:column}
+body.port #ht{bottom:calc(200px + env(safe-area-inset-bottom));left:8px;right:8px;transform:none;width:auto;max-width:none}
+body.port #lever{height:180px}
+body.port #tR{bottom:calc(24px + env(safe-area-inset-bottom))}
+body.port #tR button{width:80px;height:80px}
+body.port #toast{top:38%}body.port #notice{top:40%}
+body.port #binClose{top:auto;bottom:calc(220px + env(safe-area-inset-bottom));right:50%;transform:translateX(50%)}
+/* hide the desktop keyboard hint bar etc. if present */
+body.mob .keys,body.mob #keyHint{display:none}
+</style>
 </body>
 </html>
