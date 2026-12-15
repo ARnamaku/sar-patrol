@@ -1,1 +1,1 @@
-{"version":"0.0.11","notes":"Grafis otomatis tidak lagi bereaksi berlebihan pada macet sesaat: resolusi di laptop tetap tajam (80–100%) dan batas 30 FPS hanya dipakai bila benar-benar perlu. Pemakaian memori per frame dikurangi."}
+{"version":"0.0.12","notes":"three.js r180 (mesin grafis terbaru). Mode Rendah & Sedang memakai shader yang jauh lebih sedikit: dermaga 42 → 25 shader per frame, laut 23 → 16, kapal tetap cerah. Lebih halus di laptop dan HP lemah."}

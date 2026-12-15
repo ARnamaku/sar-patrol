@@ -459,7 +459,7 @@ const COMPASS=['utara','timur laut','timur','tenggara','selatan','barat daya','b
 const compassName=b=>COMPASS[Math.round(((b%360)+360)%360/45)%8];
 
 /* ================= SAVE ================= */
-const APP_VERSION='0.0.11';
+const APP_VERSION='0.0.12';
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 let SAVE={best:{},boat:'patrol',mission:0,vol:.8,rvol:.9,voice:1,gfx:1,helm:1,intro:1,cine:1,autoUpd:1,introSeen:0,cineSeen:{}};
 try{const s=JSON.parse(localStorage.getItem('sarpatrol.v1')||'null');if(s)SAVE=Object.assign(SAVE,s);}catch(e){}
@@ -514,7 +514,7 @@ const sun=new THREE.DirectionalLight(0xffffff,2);scene.add(sun);scene.add(sun.ta
 sun.castShadow=true;sun.shadow.mapSize.set(QP.shadow||1024,QP.shadow||1024);Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:400});sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;
 let composer=null,bloom=null;
 function setTexel(){if(grade){const r=renderer.getPixelRatio();grade.uniforms.uTexel.value.set(1/(innerWidth*r),1/(innerHeight*r));}}
-function setupComposer(){composer=null;bloom=null;grade=null;if(!QP.post||!PP.EffectComposer)return;try{composer=new PP.EffectComposer(renderer,new THREE.WebGLRenderTarget(innerWidth*renderer.getPixelRatio(),innerHeight*renderer.getPixelRatio(),{type:THREE.HalfFloatType,samples:renderer.capabilities.isWebGL2?QP.msaa:0}));composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);composer.addPass(new PP.RenderPass(scene,camera));
+function setupComposer(){composer=null;bloom=null;grade=null;if(!QP.post||!PP.EffectComposer)return;try{composer=new PP.EffectComposer(renderer,new THREE.WebGLRenderTarget(innerWidth*renderer.getPixelRatio(),innerHeight*renderer.getPixelRatio(),{type:THREE.HalfFloatType,samples:QP.msaa}));composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);composer.addPass(new PP.RenderPass(scene,camera));
  if(PP.ShaderPass)composer.addPass(new PP.ShaderPass({uniforms:{tDiffuse:{value:null}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D tDiffuse;varying vec2 vUv;void main(){vec4 c=texture2D(tDiffuse,vUv);c.rgb=min(c.rgb,vec3(40.));if(any(isnan(c.rgb)))c.rgb=vec3(0.);gl_FragColor=c;}'}));
  if(QP.bloom){bloom=new PP.UnrealBloomPass(new THREE.Vector2(innerWidth*.5,innerHeight*.5),.22,.32,.92);composer.addPass(bloom);}composer.addPass(new PP.OutputPass());
  if(PP.ShaderPass){grade=new PP.ShaderPass({uniforms:{tDiffuse:{value:null},uTexel:{value:new THREE.Vector2(1/innerWidth,1/innerHeight)},uSharp:{value:.42},uSat:{value:1.12},uCon:{value:1.08},uVig:{value:.32},uLift:{value:new THREE.Vector3(-.01,.0,.015)},uGain:{value:new THREE.Vector3(1.03,1.0,.97)}},
@@ -571,7 +571,7 @@ const sky=new THREE.Mesh(new THREE.SphereGeometry(8500,48,24),skyMat);
 sky.renderOrder=-10;scene.add(sky);
 const skyScene=new THREE.Scene();const skyEnvMesh=new THREE.Mesh(new THREE.SphereGeometry(100,48,24),skyMat);skyScene.add(skyEnvMesh);
 const pmrem=new THREE.PMREMGenerator(renderer);let envRT=null;
-function bakeEnv(){skyU.uFlash.value=0;if(envRT)envRT.dispose();envRT=pmrem.fromScene(skyScene,.02,.1,1000);scene.environment=QT>0?envRT.texture:null;if(QT>0){waterMat.envMap=envRT.texture;waterMat.needsUpdate=true;}}
+function bakeEnv(){skyU.uFlash.value=0;if(envRT)envRT.dispose();envRT=pmrem.fromScene(skyScene,.02,.1,1000);scene.environment=QT>0?envRT.texture:null;if(QT===0)BOATMATS.forEach(m=>{m.envMap=envRT.texture;m.needsUpdate=true;});if(QT>0){waterMat.envMap=envRT.texture;waterMat.needsUpdate=true;}}
 const starGeo=new THREE.BufferGeometry();{const a=[];for(let i=0;i<1400;i++){const u=Math.random()*2-1,t=Math.random()*6.283,y=Math.abs(u)*.95+.05,r=Math.sqrt(1-y*y);a.push(Math.cos(t)*r*4500,y*4500,Math.sin(t)*r*4500);}starGeo.setAttribute('position',new THREE.Float32BufferAttribute(a,3));}
 const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xffffff,size:2,sizeAttenuation:false,fog:false,transparent:true,opacity:.8}));scene.add(stars);
 
@@ -1052,7 +1052,7 @@ function useGLB(model,B,U){
  for(const [n,[c,k]] of Object.entries(glowMap)){const o=find(n);if(o)o.material=glow(c,k);}
  root.traverse(o=>{if(!o.isMesh)return;const mn=o.material&&o.material.name;
   if(mn==='Glass')o.material=winM;
-  else if(o.material&&o.material.isMeshStandardMaterial){o.material.envMapIntensity=1.3;boatSurfaceFor(o.material,B.id);const an=renderer.capabilities.getMaxAnisotropy();for(const k of['map','normalMap','roughnessMap','metalnessMap'])if(o.material[k]&&o.material[k].anisotropy!==an){o.material[k].anisotropy=an;o.material[k].needsUpdate=true;}}
+  else if(o.material&&o.material.isMeshStandardMaterial){o.material.envMapIntensity=1.3;if(QT>0)boatSurfaceFor(o.material,B.id);const an=renderer.capabilities.getMaxAnisotropy();for(const k of['map','normalMap','roughnessMap','metalnessMap'])if(o.material[k]&&o.material[k].anisotropy!==an){o.material[k].anisotropy=an;o.material[k].needsUpdate=true;}}
   if(o.material===winM)boatSurface(winM,8);
   if(!o.material.isMeshBasicMaterial){o.castShadow=true;o.receiveShadow=true;}});
  const v=n=>{const o=find(n);return o?[o.position.x,o.position.y,o.position.z]:null;};
@@ -2371,7 +2371,21 @@ function frame(now){
 window.__G=G;window.__BIN=BIN;window.__ENV=applyEnv;window.__INTRO=INTRO;window.__cam=camera;window.__R=renderer;window.__W=WORLD;window.__SC=scene;window.__FA=FAUNA;window.__END=(w,r)=>endMission(w,r);window.__WU=waveU;window.__BL=()=>bloom;Object.defineProperty(window,"__SEAFROM",{get:()=>SEA.from});
 bootFill.style.width='100%';
 bootMsg.textContent='Memuat model kapal 3D…';
-const BOAT_LOAD={};function ensureBoat(id){if(MODELS[id])return Promise.resolve();return BOAT_LOAD[id]||(BOAT_LOAD[id]=loadGLB(id).then(m=>{MODELS[id]=m;}).catch(e=>{console.warn('kapal',id,e);delete BOAT_LOAD[id];}));}
+const BOAT_LOAD={};function ensureBoat(id){if(MODELS[id])return Promise.resolve();return BOAT_LOAD[id]||(BOAT_LOAD[id]=loadGLB(id).then(m=>{if(QT<=1)lowify(m,'standard');MODELS[id]=m;}).catch(e=>{console.warn('kapal',id,e);delete BOAT_LOAD[id];}));}
+
+
+/* weak devices: fewer, cheaper shaders.
+   'lambert'  – static scenery (harbour, city, terrain, props): one cheap Lambert shader family instead of ~20 PBR variants
+   'standard' – boats: MeshPhysical -> MeshStandard (same maps and paint shader, no physical-only cost) */
+const LOWC=new Map(),BOATMATS=new Set();
+function lowMat(m,mode){if(!m||!m.isMeshStandardMaterial)return m;const k=mode+m.uuid;if(LOWC.has(k))return LOWC.get(k);let n=m;
+ const glow=m.emissive&&(m.emissive.r+m.emissive.g+m.emissive.b)>.001;
+ if(mode==='lambert'&&!glow&&!m.userData.keepPBR){n=new THREE.MeshLambertMaterial({color:m.color.clone(),map:m.map||null,vertexColors:!!m.vertexColors,transparent:m.transparent,opacity:m.opacity,side:m.side,alphaTest:m.alphaTest,depthWrite:m.depthWrite,fog:m.fog});n.name=m.name;}
+ else if(mode==='standard'&&m.isMeshPhysicalMaterial){n=new THREE.MeshStandardMaterial();for(const p of['color','map','normalMap','normalScale','roughness','roughnessMap','metalness','metalnessMap','aoMap','aoMapIntensity','emissive','emissiveMap','emissiveIntensity','transparent','opacity','side','alphaTest','depthWrite','envMapIntensity','vertexColors','name','fog']){const v=m[p];if(v!==undefined)n[p]=v&&v.clone&&!v.isTexture?v.clone():v;}
+  if(QT===0){BOATMATS.add(n);if(envRT)n.envMap=envRT.texture;}
+  n.userData=Object.assign({},m.userData);if(m.onBeforeCompile!==THREE.Material.prototype.onBeforeCompile){n.onBeforeCompile=m.onBeforeCompile;n.customProgramCacheKey=m.customProgramCacheKey;}}
+ LOWC.set(k,n);return n;}
+function lowify(root,mode){if(QT>1||!root)return 0;let c=0;root.traverse(o=>{if(!o.isMesh||!o.material)return;if(Array.isArray(o.material))o.material=o.material.map(m=>lowMat(m,mode));else{const n=lowMat(o.material,mode);if(n!==o.material){o.material=n;c++;}}});return c;}
 
 /* weak devices: bake every static harbour mesh into one mesh per material (hundreds of draw calls -> a few dozen) */
 function toF32(at){const n=at.count,s=at.itemSize,f=new Float32Array(n*s);for(let i=0;i<n;i++){f[i*s]=at.getX(i);if(s>1)f[i*s+1]=at.getY(i);if(s>2)f[i*s+2]=at.getZ(i);if(s>3)f[i*s+3]=at.getW(i);}return new THREE.BufferAttribute(f,s);}
@@ -2394,13 +2408,14 @@ function mergeStatic(root){if(QT>1||!PP.BGU||!PP.BGU.mergeGeometries)return;cons
 const LOPOLY=['street_lamp_01','ocean_buoy','lifebuoy','old_tyre','wooden_crate_01','barrel_03','island_tree_01'];
 async function loadGLB(name){await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='assets/m_'+name+'.js?v='+APP_VERSION;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc);});
  const bin=Uint8Array.from(atob(window.__GLB[name]),c=>c.charCodeAt(0)).buffer;delete window.__GLB[name];const gl=await new Promise((ok,no)=>new PP.GLTF().parse(bin,'',ok,no));return gl.scene;}
-try{MODELS.patrol=await loadGLB('patrol');}catch(e){console.warn('Model kapal gagal dimuat, pakai model cadangan',e);}
+try{MODELS.patrol=await loadGLB('patrol');if(QT<=1)lowify(MODELS.patrol,'standard');}catch(e){console.warn('Model kapal gagal dimuat, pakai model cadangan',e);}
 bootFill.style.width='85%';bootMsg.textContent='Memuat dermaga dan properti…';
 if(G.boatDef.id!=='patrol')await ensureBoat(G.boatDef.id);
 await Promise.all(['life_jacket','ocean_buoy','old_tyre','barrel_03','wooden_crate_01','lifebuoy','street_lamp_01',...(QP.rocks==='hi'?['coast_rocks_02']:QP.rocks==='lo'?['coast_rocks_02_lo']:[]),'island_tree_01'].map(n=>loadGLB(QT<2&&LOPOLY.includes(n)?n+'_lo':n).then(m=>{MODELS[n]=m;}).catch(e=>console.warn('aset',n,e))));
 try{decorateHarbor();}catch(e){console.warn(e);}
 try{mergeStatic(harbor);}catch(e){console.warn('merge',e);}
 try{buildWorld();}catch(e){console.warn('world',e);}
+try{if(QT<=1){const skipSet=new Set([water,farSea,sky,stars].filter(Boolean));let n=0;for(const o of scene.children){if(skipSet.has(o)||o===G.boat)continue;n+=lowify(o,'lambert');}console.info('[SAR] lowify scenery',n);}}catch(e){console.warn('lowify',e);}
 setupComposer();sizeCanvases();econInit();if(!SAVE.owned[G.boatDef.id]){G.boatDef=BOATS[0];}
 bootMsg.textContent='Menyiapkan shader…';try{startMission(G.mi,false);await Promise.race([renderer.compileAsync(scene,camera),new Promise(r=>setTimeout(r,6000))]);}catch(e){}
 if(SAVE.introSeen)splashThenMenu();else introPress();requestAnimationFrame(frame);checkUpdate(false);
