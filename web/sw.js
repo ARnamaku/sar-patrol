@@ -1,5 +1,5 @@
 // SAR Patrol service worker: works offline after the first visit and never serves a stale game version.
-const CACHE='sarpatrol-v0.0.10';
+const CACHE='sarpatrol-v0.0.11';
 self.addEventListener('install',e=>{self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET')return;

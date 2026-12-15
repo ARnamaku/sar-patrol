@@ -1,1 +1,1 @@
-{"version":"0.0.10","notes":"Lebih lancar di laptop/HP lemah: objek dermaga digabung (draw call berkurang ±40%), deteksi grafis Ryzen/Vega bawaan diperbaiki, batas 30 FPS otomatis bila perlu, peringatan bila browser tidak memakai GPU, tombol Salin info perangkat."}
+{"version":"0.0.11","notes":"Grafis otomatis tidak lagi bereaksi berlebihan pada macet sesaat: resolusi di laptop tetap tajam (80–100%) dan batas 30 FPS hanya dipakai bila benar-benar perlu. Pemakaian memori per frame dikurangi."}

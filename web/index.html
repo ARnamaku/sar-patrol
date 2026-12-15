@@ -459,7 +459,7 @@ const COMPASS=['utara','timur laut','timur','tenggara','selatan','barat daya','b
 const compassName=b=>COMPASS[Math.round(((b%360)+360)%360/45)%8];
 
 /* ================= SAVE ================= */
-const APP_VERSION='0.0.10';
+const APP_VERSION='0.0.11';
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 let SAVE={best:{},boat:'patrol',mission:0,vol:.8,rvol:.9,voice:1,gfx:1,helm:1,intro:1,cine:1,autoUpd:1,introSeen:0,cineSeen:{}};
 try{const s=JSON.parse(localStorage.getItem('sarpatrol.v1')||'null');if(s)SAVE=Object.assign(SAVE,s);}catch(e){}
@@ -483,8 +483,8 @@ function detectTier(){const n=GPU.name.toLowerCase();let t;
  if(mem<=2)t=0;else if(mem<=4)t=Math.min(t,1);if(IS_MOB&&cores<=4)t=0;
  if(!GPU.webgl2)t=0;if(IS_MOB)t=Math.min(t,2);return t;}
 const QPS=[
- {name:'Rendah', pr:[.6,.8], aa:false,shadow:0,   post:false,bloom:false,msaa:0,wseg:100,gull:10,fish:0, whale:1,rain:1200,spl:800, splN:40, spray:3, rocks:'',  terr:.45},
- {name:'Sedang', pr:[.7,1],  aa:false,shadow:1024,post:true, bloom:false,msaa:0,wseg:160,gull:16,fish:24,whale:1,rain:2200,spl:1500,splN:70, spray:5, rocks:'lo',terr:.65},
+ {name:'Rendah', pr:IS_MOB?[.6,.8]:[.8,1], aa:false,shadow:0,   post:false,bloom:false,msaa:0,wseg:100,gull:10,fish:0, whale:1,rain:1200,spl:800, splN:40, spray:3, rocks:'',  terr:.45},
+ {name:'Sedang', pr:IS_MOB?[.7,1]:[.85,1],  aa:false,shadow:1024,post:true, bloom:false,msaa:0,wseg:160,gull:16,fish:24,whale:1,rain:2200,spl:1500,splN:70, spray:5, rocks:'lo',terr:.65},
  {name:'Tinggi', pr:[.85,1.5],aa:true,shadow:2048,post:true, bloom:true, msaa:IS_MOB?2:4,wseg:240,gull:30,fish:60,whale:2,rain:5000,spl:3200,splN:160,spray:9,rocks:'lo',terr:1},
  {name:'Ekstrem',pr:[1,2],   aa:true, shadow:IS_MOB?2048:4096,post:true,bloom:true,msaa:4,wseg:300,gull:40,fish:80,whale:2,rain:6000,spl:4000,splN:200,spray:12,rocks:'hi',terr:1.25}];
 if(SAVE.q===undefined)SAVE.q=SAVE.gfx===0?0:'auto';
@@ -2248,6 +2248,7 @@ function events(dt,info){
  if(G.env.light){G.nextBolt-=dt;if(G.nextBolt<0){G.nextBolt=6+Math.random()*12;G.flash=1;thunder(.4+Math.random()*1.8);}}
  G.flash=Math.max(0,G.flash-dt*3);const f=G.flash>0?(Math.random()<.6?G.flash:G.flash*.3):0;skyU.uFlash.value=f;hemi.intensity=G.env.hemi*(QT===0?1.55:1)+f*2.5;
 }
+const _camWant=new THREE.Vector3(),_camLook=new THREE.Vector3();
 function updateCamera(dt){
  if(G.state==='intro'){if(INTRO.on)updIntro(dt);else{const a=G.t*.05;camera.position.set(Math.sin(a)*230,55,-160+Math.cos(a)*110);camera.lookAt(0,6,20);}return;}
  if(G.state==='play'&&G.cine>0){cineCam(dt);return;}
@@ -2260,10 +2261,10 @@ function updateCamera(dt){
  let tx=G.x,ty=G.y+B.depth+1.5,tz=G.z;
  if(G.state==='menu'&&G.menuTab==='ships'){pitch=.17;dist=B.len*1.05+6.5;const wide=innerWidth>820;if(wide){const k=dist*.36;tx-=Math.cos(yaw)*k;tz+=Math.sin(yaw)*k;}else{ty+=dist*.18;}}
  if(C.mode===2&&G.state==='play'){const U=G.boat.userData.U;tmpV.set(U.driver[0],U.driver[1]+1.9,U.driver[2]+.3);G.boat.userData.model.localToWorld(tmpV);camera.position.copy(tmpV);
-  const look=tmpV.clone().add(new THREE.Vector3(Math.sin(G.h+C.yaw*.6),-.08,Math.cos(G.h+C.yaw*.6)));camera.up.set(Math.sin(G.roll)*.0,1,0);camera.lookAt(look);return;}
+  const look=_camLook.copy(tmpV).add(_camWant.set(Math.sin(G.h+C.yaw*.6),-.08,Math.cos(G.h+C.yaw*.6)));camera.up.set(Math.sin(G.roll)*.0,1,0);camera.lookAt(look);return;}
  const camBlk=(x,z)=>z>SHORE-2.5||(Math.abs(x)<8.2&&z>SHORE-94)||(Math.abs(Math.abs(x)-150)<11&&z>-75);
  if(G.state==='play'){let n=0;while(n<10&&dist>4.5&&camBlk(tx+Math.sin(yaw)*Math.cos(pitch)*dist,tz+Math.cos(yaw)*Math.cos(pitch)*dist)){dist*=.86;n++;}if(n)pitch=Math.max(pitch,.42);}
- const want=new THREE.Vector3(tx+Math.sin(yaw)*Math.cos(pitch)*dist,ty+Math.sin(pitch)*dist,tz+Math.cos(yaw)*Math.cos(pitch)*dist);
+ const want=_camWant.set(tx+Math.sin(yaw)*Math.cos(pitch)*dist,ty+Math.sin(pitch)*dist,tz+Math.cos(yaw)*Math.cos(pitch)*dist);
  const wh=heightAt(want.x,want.z)+2;if(want.y<wh)want.y=wh;
  {let fl=-99;if(Math.abs(want.x)<8.5&&want.z>SHORE-95)fl=5.8;if(want.z>SHORE-2)fl=Math.max(fl,4.6);if(Math.abs(Math.abs(want.x)-150)<12&&want.z>-75)fl=Math.max(fl,7);if(want.y<fl)want.y=fl;}
  camera.position.lerp(want,Math.min(1,dt*(G.state==='menu'?2:5)));camera.lookAt(tx,ty,tz);
@@ -2324,8 +2325,8 @@ const PERF={acc:0,n:0,r:PRMAX(),low:0};
 
 /* automatic mode: if the game stays slow even at the lowest resolution, step the preset down (and remember it) */
 function autoQuality(fps,atMin,atMax){if(SAVE.q!=='auto'||G.state!=='play')return;const tgt=SAVE.fps;
- if(atMin&&fps<tgt*.75&&QP===QPS[0]&&tgt===60&&!SAVE.fpsUser){if(++AQ.low>=3){AQ.low=0;SAVE.fps=30;store();const c=$('fpsCap');if(c)c.value='30';toast('Batas FPS otomatis 30 supaya gerakan stabil',2.6);}return;}
- if(atMin&&fps<tgt*.75){if(++AQ.low>=3&&QT>0){AQ.low=0;const nt=Math.max(0,(SAVE.qAutoCap==null?QT:SAVE.qAutoCap)-1);if(nt<QT||SAVE.qAutoCap==null){SAVE.qAutoCap=Math.min(nt,QT-1);store();
+ if(atMin&&fps<40&&QP===QPS[0]&&tgt===60&&!SAVE.fpsUser){if(++AQ.low>=4){AQ.low=0;SAVE.fps=30;store();const c=$('fpsCap');if(c)c.value='30';toast('Batas FPS otomatis 30 supaya gerakan stabil',2.6);}return;}
+ if(atMin&&fps<tgt*.7){if(++AQ.low>=4&&QT>0){AQ.low=0;const nt=Math.max(0,(SAVE.qAutoCap==null?QT:SAVE.qAutoCap)-1);if(nt<QT||SAVE.qAutoCap==null){SAVE.qAutoCap=Math.min(nt,QT-1);store();
    // apply what can change without reloading
    QP=QPS[SAVE.qAutoCap];setupComposer();PERF.r=PRMAX();renderer.setPixelRatio(PERF.r);setTexel();
    toast('Grafis otomatis diturunkan ke '+QP.name+' agar lancar',2.6);}}}else AQ.low=0;
@@ -2337,10 +2338,10 @@ function frame(now){
  window.__FC=(window.__FC||0)+1;
  const rawDt=Math.min(1,(now-prev)/1000);let dt=Math.min(.05,rawDt);prev=now;
  // dynamic resolution: keep the game smooth on weaker GPUs (measured with real frame time)
- {const P=PERF;P.acc+=rawDt;P.n++;if(P.acc>2){const fps=P.n/P.acc;P.acc=0;P.n=0;const mx=PRMAX(),mn=PRMIN();let r=P.r;
-  const tgt=SAVE.fps;if(SAVE.showFps){const t=$('fpsTag');t.textContent=document.body.classList.contains('mob')?Math.round(fps)+' FPS':Math.round(fps)+' FPS · '+QP.name+' · '+Math.round(r*100)+'%';}
-  if(fps<tgt*.8)P.low++;else P.low=0;if(P.low>=2&&r>mn){r=Math.max(mn,r-.12);P.low=0;}else if(fps>tgt*.95&&r<mx)r=Math.min(mx,r+.08);
-  P.last=fps;autoQuality(fps,r<=mn+.001,r>=mx-.001);if(r!==P.r){P.r=r;renderer.setPixelRatio(r);setTimeout(setTexel,0);if(composer)composer.setPixelRatio?composer.setPixelRatio(r):0;if(composer)composer.setSize(innerWidth,innerHeight);}}}
+ {const P=PERF;P.acc+=rawDt;P.n++;(P.ft||(P.ft=[])).push(rawDt);if(P.acc>2){const avgFps=P.n/P.acc;const st=P.ft.slice().sort((a,b)=>a-b);const fps=1/Math.max(1e-3,st[st.length>>1]);P.ft.length=0;P.acc=0;P.n=0;const mx=PRMAX(),mn=PRMIN();let r=P.r;
+  const tgt=SAVE.fps;if(SAVE.showFps){const t=$('fpsTag');t.textContent=document.body.classList.contains('mob')?Math.round(avgFps)+' FPS':Math.round(avgFps)+' FPS · '+QP.name+' · '+Math.round(r*100)+'%';}
+  if(fps<tgt*.8)P.low++;else P.low=0;if(P.low>=3&&r>mn){r=Math.max(mn,r-.1);P.low=0;}else if(fps>tgt*.95&&r<mx)r=Math.min(mx,r+.08);
+  P.last=avgFps;autoQuality(fps,r<=mn+.001,r>=mx-.001);if(r!==P.r){P.r=r;renderer.setPixelRatio(r);setTimeout(setTexel,0);if(composer)composer.setPixelRatio?composer.setPixelRatio(r):0;if(composer)composer.setSize(innerWidth,innerHeight);}}}
  if(G.state==='paused'){draw();return;}
  G.t+=dt;SEA.time+=dt;skyU.uT.value=G.t;G.sweep=(G.sweep+dt*1.7)%(Math.PI*2);
  SEA.cam[0]=camera.position.x;SEA.cam[1]=camera.position.z;waveU.uCam.value.set(SEA.cam[0],SEA.cam[1]);waveU.uTime.value=SEA.time;waveU.uSet.value=setFactor(SEA.time);
