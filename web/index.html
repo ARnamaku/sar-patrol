@@ -464,7 +464,7 @@ const COMPASS=['utara','timur laut','timur','tenggara','selatan','barat daya','b
 const compassName=b=>COMPASS[Math.round(((b%360)+360)%360/45)%8];
 
 /* ================= SAVE ================= */
-const APP_VERSION='0.0.15';
+const APP_VERSION='0.0.16';
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 let SAVE={best:{},boat:'patrol',mission:0,vol:.8,rvol:.9,voice:1,gfx:1,helm:1,intro:1,cine:1,autoUpd:1,introSeen:0,cineSeen:{}};
 try{const s=JSON.parse(localStorage.getItem('sarpatrol.v1')||'null');if(s)SAVE=Object.assign(SAVE,s);}catch(e){}
@@ -672,10 +672,11 @@ float hullWave(vec2 xz,float y){vec3 bl=(uBoatInv*vec4(xz.x,y,xz.y,1.)).xyz;floa
  return h;}
 void patchSea(vec3 wp0,inout vec3 wD,inout vec3 wN,inout float wC){
  float de=uPatch.z-max(abs(wp0.x-uPatch.x),abs(wp0.z-uPatch.y));float wE=smoothstep(0.,uMainStep*1.25,de);
- if(wE<1.){vec2 q=wp0.xz/uMainStep;vec2 c0=floor(q),f=q-c0;vec2 P0,P1,P2;vec3 W;
+ vec3 blp=(uBoatInv*vec4(wp0.x+wD.x,0.,wp0.z+wD.z,1.)).xyz;float near=1.-smoothstep(2.5,8.,max(abs(blp.x)-uBoatDim.y*.5,abs(blp.z)-uBoatDim.x*.5));float wS=wE*near;
+ {vec2 q=wp0.xz/uMainStep;vec2 c0=floor(q),f=q-c0;vec2 P0,P1,P2;vec3 W;
   if(f.x+f.y<=1.){P0=c0;P1=c0+vec2(0.,1.);P2=c0+vec2(1.,0.);W=vec3(1.-f.x-f.y,f.y,f.x);}else{P0=c0+vec2(1.);P1=c0+vec2(0.,1.);P2=c0+vec2(1.,0.);W=vec3(f.x+f.y-1.,1.-f.x,1.-f.y);}
   vec3 d0,d1,d2,n0,n1,n2;float k0,k1,k2;gerstner(P0*uMainStep,d0,n0,k0);gerstner(P1*uMainStep,d1,n1,k1);gerstner(P2*uMainStep,d2,n2,k2);
-  wD=mix(d0*W.x+d1*W.y+d2*W.z,wD,wE);wN=normalize(mix(normalize(n0*W.x+n1*W.y+n2*W.z),wN,wE));wC=mix(k0*W.x+k1*W.y+k2*W.z,wC,wE);}
+  wD=mix(d0*W.x+d1*W.y+d2*W.z,wD,wE);wN=normalize(mix(normalize(n0*W.x+n1*W.y+n2*W.z),wN,wS));wC=mix(k0*W.x+k1*W.y+k2*W.z,wC,wS);}
  if(wE>0.){vec2 xz=wp0.xz+wD.xz;float h0=hullWave(xz,wD.y);if(h0!=0.){const float ep=.3;float hx=hullWave(xz+vec2(ep,0.),wD.y),hz=hullWave(xz+vec2(0.,ep),wD.y);
   wD.y+=h0*wE;wN=normalize(wN+vec3(-(hx-h0)/ep,0.,-(hz-h0)/ep)*wE);wC+=max(h0,0.)*wE*1.4;}}}`;
 // procedural tileable textures: ripple normal map + foam
@@ -693,10 +694,10 @@ waterMat.onBeforeCompile=sh=>{
  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vWUv;varying vec3 vWPos,vW0;\n'+SEA_GLSL+PATCH_GLSL)
   .replace('#include <beginnormal_vertex>',`vec3 wp0=(modelMatrix*vec4(position,1.)).xyz;vec3 wD;vec3 wN;float wC;gerstner(wp0.xz,wD,wN,wC);\n#ifdef WATER_PATCH\npatchSea(wp0,wD,wN,wC);\n#endif\nvec3 objectNormal=wN;\n#ifdef USE_TANGENT\nvec3 objectTangent=vec3(tangent.xyz);\n#endif`)
   .replace('#include <begin_vertex>','vec3 transformed=position+wD;vFoam=wC;vWUv=wp0.xz+wD.xz;vWPos=wp0+wD;vW0=wp0;\n#ifdef USE_NORMALMAP\nvNormalMapUv=wp0.xz*.06+vec2(uTime*.021,uTime*.013);\n#endif');
- sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vFoam;varying vec2 vWUv;varying vec3 vWPos,vW0;uniform float uSet;uniform mat4 uBoatInv;uniform vec3 uBoatDim,uSunW;uniform vec4 uPatch,uRunP,uRunE,uImp[8],uTrail[24],uTrailB;uniform int uTrailN;uniform float uWakeW;'+HULL_GLSL+'uniform vec4 uDrop;uniform vec3 uFoamCol,uScatter,uSunC;uniform float uGlint;uniform float uFoamAmt,uTime;uniform sampler2D uFoamTex;uniform vec4 uBoat;uniform vec3 uBoatSz;uniform vec3 uSurv[16];uniform vec3 uSkyH,uSkyZ;')
+ sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vFoam;varying vec2 vWUv;varying vec3 vWPos,vW0;uniform float uSet;uniform mat4 uBoatInv;uniform vec3 uBoatDim,uSunW;uniform float uMainStep;uniform vec4 uPatch,uRunP,uRunE,uImp[8],uTrail[24],uTrailB;uniform int uTrailN;uniform float uWakeW;'+HULL_GLSL+'uniform vec4 uDrop;uniform vec3 uFoamCol,uScatter,uSunC;uniform float uGlint;uniform float uFoamAmt,uTime;uniform sampler2D uFoamTex;uniform vec4 uBoat;uniform vec3 uBoatSz;uniform vec3 uSurv[16];uniform vec3 uSkyH,uSkyZ;')
   .replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
  #ifndef WATER_PATCH
- if(uPatch.z>0.&&max(abs(vW0.x-uPatch.x),abs(vW0.z-uPatch.y))<uPatch.z-.002)discard;
+ if(uPatch.z>0.&&max(abs(vW0.x-uPatch.x),abs(vW0.z-uPatch.y))<uPatch.z-uMainStep*.35)discard;
  #endif
  {vec3 bl=(uBoatInv*vec4(vWPos,1.)).xyz;float hw=hullHW(bl);if(hw>0.&&abs(bl.x)<hw*.985-.015)discard;}`)
   .replace('#include <color_fragment>',`#include <color_fragment>
@@ -752,7 +753,7 @@ const water=new THREE.Mesh(wgeo,waterMat);water.frustumCulled=false;scene.add(wa
  const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));sg.setAttribute('normal',new THREE.Float32BufferAttribute(new Array(pos.length/3).fill(0).flatMap(()=>[0,1,0]),3));
  sg.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(pos.length/3*2),2));sg.setIndex(idx);
  const skirt=new THREE.Mesh(sg,waterMat);skirt.frustumCulled=false;water.add(skirt);}
-const waterPatchMat=waterMat.clone();waterPatchMat.onBeforeCompile=waterMat.onBeforeCompile;waterPatchMat.defines=Object.assign({},waterMat.defines||{},{WATER_PATCH:''});
+const waterPatchMat=waterMat.clone();waterPatchMat.onBeforeCompile=waterMat.onBeforeCompile;waterPatchMat.defines=Object.assign({},waterMat.defines||{},{WATER_PATCH:''});waterPatchMat.polygonOffset=true;waterPatchMat.polygonOffsetFactor=-1;waterPatchMat.polygonOffsetUnits=-2;
 const PATCH={mesh:null,id:''};waveU.uMainStep.value=WSTEP;
 function buildPatch(B){if(PATCH.mesh){water.parent.remove(PATCH.mesh);PATCH.mesh.geometry.dispose();}
  const steps=Math.ceil((B.len*.5+Math.max(12,B.len*.45))/WSTEP),H=steps*WSTEP,tgt=[64,104,150,190][QT],k=Math.max(2,Math.min(12,Math.floor(tgt/(2*steps))));
