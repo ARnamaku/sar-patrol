@@ -27,8 +27,8 @@ Panggilan darurat masuk lewat radio HT. Sebuah perahu terbalik di luar pemecah o
 | 🛟 **Penyelamatan sungguhan** | Lempar pelampung bertali, korban berpegangan, lalu tarik ke sisi kapal. Hati-hati: korban yang tertabrak tiga kali tidak tertolong. |
 | 🔭 **Teropong & radar** | Sapu laut dengan teropong untuk menemukan korban. Korban yang terlihat langsung ditandai di radar. |
 | 📻 **Radio HT bersuara** | Pos SAR memanggil kamu dengan nama kapten pilihanmu. Lengkap dengan desis radio. |
-| 🚤 **4 kapal berbeda** | Kapal patroli 14 m, RIB penyelamat, jet ski + sled, dan kapal penyelamat 32 m, masing-masing dengan rasa kemudi sendiri. Beli dengan hadiah misi. |
-| 🌅 **20 misi, 7 cuaca** | Cerah, berawan, kabut, senja, badai, malam, dan badai malam. Ada paus, camar, ikan, kota, dan pegunungan di sekitarmu. |
+| 🚤 **8 kapal, kecil sampai raksasa** | Jet ski + sled, RIB 7 m, kapal tunda 8,6 m, RHIB 9,5 m, patroli 14 m, penjaga pantai 16,5 m, kapal penyelamat 32 m, sampai ERRV 56 m dengan sekoci di davit. Beli dengan hadiah misi. |
+| 🌅 **20 misi, 7 cuaca** | Cerah, berawan, kabut, senja, badai, malam, dan badai malam. Petir menyambar laut, hujan deras, kabut tebal di permukaan air, dan sorot mercusuar di malam hari. Misi ★★★ bisa diulang (hadiah 25%). |
 | 📱 **Nyaman di HP** | Tuas gas geser, tombol kemudi besar, tampilan rapi di posisi tegak maupun mendatar. |
 
 <p align="center">
@@ -97,5 +97,7 @@ Game memilih kualitas grafis **otomatis** sesuai kartu grafis perangkatmu, lalu 
 Wajib browser dengan **WebGL 2** (Chrome, Edge, Firefox, Safari versi terbaru). Angka di tabel adalah perkiraan. Kalau masih tersendat: pilih **Rendah** + **30 FPS**, tutup tab lain, dan colokkan charger di laptop.
 
 ---
+
+<sub>Model *Tow Boat* oleh BoatUS Foundation, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([sumber](https://sketchfab.com/3d-models/tow-boat-86939cf48b914951aa3c6ed2bc8bb446)); diubah: skala, material, logo merek diganti tulisan SAR. Tekstur alam dari Poly Haven (CC0).</sub>
 
 <sub>© 2026 ARnamaku — lihat [LICENSE](LICENSE). Pustaka [three.js](https://threejs.org) (lisensi MIT) disertakan di `web/vendor/three-r180/`. Laporan keamanan: [SECURITY.md](SECURITY.md).</sub>

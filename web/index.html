@@ -62,7 +62,7 @@ button.pri{background:var(--or);border-color:var(--or);color:#1a0a00}button.pri:
 .mrow{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;background:rgba(6,20,28,.72);border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--ink);font:inherit;cursor:pointer;min-height:54px;transition:border-color .15s,background .15s}
 .mrow:hover{border-color:rgba(255,255,255,.25)}.mrow.sel{border-color:var(--or);background:rgba(255,95,20,.12)}
 .mrow .n{font:700 20px "Chakra Petch";color:var(--or)}.mrow h4{font:600 15px "Chakra Petch";margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mrow small{display:block;color:var(--dim);font-size:11.5px;margin-top:2px}.mrow .st{font-size:12px;color:#ffc44a;letter-spacing:1px}.mrow .st.none{color:rgba(255,255,255,.2)}
+.mrow small{display:block;color:var(--dim);font-size:11.5px;margin-top:2px}.mrow .st{font-size:12px;color:#ffc44a;letter-spacing:1px}.mrow .st.none{color:rgba(255,255,255,.2)}.mrow .st.max{text-shadow:0 0 8px rgba(255,196,74,.7)}
 .mdet{background:rgba(4,16,22,.84);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;backdrop-filter:blur(8px)}
 .mdet .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.mdet .hd small{font:600 12px "Chakra Petch";letter-spacing:.24em;color:var(--or)}.mdet .hd h3{font:700 26px "Chakra Petch";margin:2px 0 0}
 #mapC{width:100%;aspect-ratio:16/10;border-radius:10px;display:block;background:#06141c;border:1px solid rgba(120,200,255,.15)}
@@ -92,7 +92,7 @@ button.pri{background:var(--or);border-color:var(--or);color:#1a0a00}button.pri:
 .card h3{font-size:19px}.card p{margin:0;color:var(--dim);font-size:14px;line-height:1.4}
 .diff{display:flex;gap:3px}.diff i{width:16px;height:6px;border-radius:2px;background:rgba(255,255,255,.14)}.diff i.on{background:var(--or)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px}.tags span{border:1px solid var(--line);border-radius:20px;padding:2px 9px;color:#cfdbe2}
-.best{font-size:13px;color:var(--ok)}
+.best{font-size:13px;color:var(--ok)}.setgrp.credits p{font-size:12px;line-height:1.5;color:rgba(255,255,255,.7);margin:4px 0}.setgrp.credits a{color:#ffb27a}.best.pay{color:#ffd27a;margin-top:4px}.best.pay b{color:#fff}
 .setrow{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;align-items:center;max-width:600px;margin-bottom:12px}
 .setrow input[type=range]{width:100%}
 .keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 18px;max-width:900px}
@@ -160,6 +160,7 @@ kbd{font:600 13px "Chakra Petch";min-width:30px;text-align:center;padding:3px 7p
    <div class="setgrp"><h4>Game</h4>
     <div class="setrow"><label for="autoUpd">Pembaruan otomatis</label><select id="autoUpd" class="sel"><option value="1">Nyala</option><option value="0">Tanya dulu</option></select></div>
     <div class="setbtns"><button type="button" id="btnUpd2">Periksa pembaruan</button><button type="button" id="btnReplay">Putar ulang opening</button><button type="button" id="btnProf">Ubah profil kapten</button></div></div>
+   <div class="setgrp credits"><h4>Kredit aset</h4><p>Model <b>Tow Boat</b> oleh BoatUS Foundation, lisensi <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (<a href="https://sketchfab.com/3d-models/tow-boat-86939cf48b914951aa3c6ed2bc8bb446" target="_blank" rel="noopener">sumber</a>). Diubah: skala, material, logo merek diganti tulisan SAR. Tekstur bahan kapal lain diturunkan dari model ini.</p><p>Tekstur dan model alam dari Poly Haven (CC0). Kapal lain dibuat untuk game ini.</p></div>
   </div>
  </main>
  <div class="startbar"><button class="pri" id="btnStart">MULAI MISI ▶</button><div class="sum" id="startSum"></div></div>
@@ -394,10 +395,14 @@ bootFill.style.width='70%';bootMsg.textContent='Menyiapkan laut dan dermaga…';
 const KN=0.5144;
 const TEL=[[-1,'MUNDUR PENUH'],[-.6,'MUNDUR SEDANG'],[-.3,'MUNDUR PELAN'],[0,'STOP'],[.3,'MAJU PELAN'],[.55,'MAJU SEDANG'],[.8,'MAJU PENUH'],[1,'LAJU MAKSIMUM']];
 const BOATS=[
- {id:'patrol',name:'Kapal Patroli SAR 14 m',desc:'Seimbang: cukup cepat, cukup stabil, muat 6 korban. Pilihan aman untuk semua misi.',max:28,turn:0.46,rudMax:35,rudRate:14,spool:1.3,tyaw:1.5,walk:.07,drift:.16,thruster:.06,shift:.5,stab:1.1,cap:6,len:14,beam:4.4,depth:1.5,w:1.9,call:'SAR Patroli Satu'},
- {id:'rib',name:'RIB Penyelamat 7 m',desc:'Perahu karet bermesin ganda. Gesit dan cepat, muat 3 korban, tapi mudah oleng di ombak samping.',max:36,turn:0.72,rudMax:30,rudRate:55,spool:.45,tyaw:.6,walk:0,drift:.22,vector:1,shift:.2,stab:0.78,cap:3,len:7.2,beam:2.7,depth:0.85,w:2.6,call:'RIB Dua'},
  {id:'jet',name:'Jet Ski Rescue + Sled',desc:'Paling cepat dan lincah. Hanya muat 1 korban di papan sled, sangat rawan terbalik.',max:44,turn:0.95,rudMax:28,rudRate:120,spool:.25,tyaw:.38,walk:0,drift:.3,vector:1,jet:1,shift:0,stab:0.6,cap:1,len:3.6,beam:1.3,depth:0.55,w:3.0,call:'Jet Rescue Tiga'},
- {id:'heavy',name:'Kapal Penyelamat 32 m',desc:'Kapal besar yang sangat stabil, muat 14 korban sekaligus. Lambat dan berat saat berbelok.',max:20,turn:0.22,rudMax:35,rudRate:5,spool:3.2,tyaw:4.2,walk:.025,drift:.1,thruster:.05,shift:1.2,stab:1.75,cap:14,len:32,beam:7.6,depth:2.8,w:1.25,call:'Kapal Negara SAR Empat'}
+ {id:'rib',name:'RIB Penyelamat 7 m',desc:'Perahu karet bermesin ganda. Gesit dan cepat, muat 3 korban, tapi mudah oleng di ombak samping.',max:36,turn:0.72,rudMax:30,rudRate:55,spool:.45,tyaw:.6,walk:0,drift:.22,vector:1,shift:.2,stab:0.78,cap:3,len:7.2,beam:2.7,depth:0.85,w:2.6,call:'RIB Dua'},
+ {id:'tow',name:'Kapal Tunda Penyelamat 8,6 m',desc:'Kapal aluminium berkabin dengan tabung pelindung dan dua mesin tempel. Kokoh di ombak sedang, kabin melindungi awak, muat 4 korban.',max:34,turn:0.62,rudMax:32,rudRate:42,spool:.5,tyaw:.75,walk:0,drift:.2,vector:1,shift:.25,stab:0.95,cap:4,len:7.3,beam:2.35,depth:0.85,w:2.3,call:'Tunda Lima'},
+ {id:'rhib',name:'RHIB SAR 9,5 m',desc:'Perahu karet berlambung kaku dengan atap T-top dan dua mesin. Lebih stabil dan lebih luas dari RIB, muat 5 korban.',max:38,turn:0.64,rudMax:30,rudRate:48,spool:.45,tyaw:.7,walk:0,drift:.21,vector:1,shift:.22,stab:0.9,cap:5,len:9.5,beam:3.1,depth:0.9,w:2.4,call:'RHIB Enam'},
+ {id:'patrol',name:'Kapal Patroli SAR 14 m',desc:'Seimbang: cukup cepat, cukup stabil, muat 6 korban. Pilihan aman untuk semua misi.',max:28,turn:0.46,rudMax:35,rudRate:14,spool:1.3,tyaw:1.5,walk:.07,drift:.16,thruster:.06,shift:.5,stab:1.1,cap:6,len:14,beam:4.4,depth:1.5,w:1.9,call:'SAR Patroli Satu'},
+ {id:'coastguard',name:'Kapal Penjaga Pantai 16,5 m',desc:'Lambung baja dengan ruang kemudi tertutup dan flybridge. Cepat untuk ukurannya dan stabil di ombak dua meter, muat 9 korban.',max:26,turn:0.4,rudMax:35,rudRate:12,spool:1.6,tyaw:1.9,walk:.06,drift:.14,thruster:.06,shift:.6,stab:1.3,cap:9,len:16.5,beam:4.9,depth:1.9,w:1.7,call:'SAR Seratus Satu'},
+ {id:'heavy',name:'Kapal Penyelamat 32 m',desc:'Kapal besar yang sangat stabil, muat 14 korban sekaligus. Lambat dan berat saat berbelok.',max:20,turn:0.22,rudMax:35,rudRate:5,spool:3.2,tyaw:4.2,walk:.025,drift:.1,thruster:.05,shift:1.2,stab:1.75,cap:14,len:32,beam:7.6,depth:2.8,w:1.25,call:'Kapal Negara SAR Empat'},
+ {id:'errv',name:'Kapal Penyelamat Lepas Pantai 56 m',desc:'Kapal ERRV raksasa dengan dua sekoci di davit. Hampir mustahil terbalik dan muat 30 korban, tapi sangat lambat berbelok dan butuh ruang luas.',max:16,turn:0.13,rudMax:35,rudRate:4,spool:4.5,tyaw:6,walk:.02,drift:.08,thruster:.05,shift:1.6,stab:2.4,cap:30,len:56,beam:13,depth:4.4,w:1.0,call:'Samudra Tangguh'}
 ];
 const ENVS={
  cerah:{top:'#2a62a8',hor:'#b9d3e6',sun:'#fff0d8',si:3.2,el:42,az:200,hemi:.8,fog:'#a9c6dc',fd:.0010,water:'#053246',exp:.78,cl:.42,cd:'#8f9fae',cli:'#ffffff',sc:'#1f8f86'},
@@ -459,7 +464,7 @@ const COMPASS=['utara','timur laut','timur','tenggara','selatan','barat daya','b
 const compassName=b=>COMPASS[Math.round(((b%360)+360)%360/45)%8];
 
 /* ================= SAVE ================= */
-const APP_VERSION='0.0.12';
+const APP_VERSION='0.0.13';
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 let SAVE={best:{},boat:'patrol',mission:0,vol:.8,rvol:.9,voice:1,gfx:1,helm:1,intro:1,cine:1,autoUpd:1,introSeen:0,cineSeen:{}};
 try{const s=JSON.parse(localStorage.getItem('sarpatrol.v1')||'null');if(s)SAVE=Object.assign(SAVE,s);}catch(e){}
@@ -509,6 +514,21 @@ const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.3,9000);
 camera.position.set(30,15,40);
 scene.fog=new THREE.FogExp2(0x88aacc,.0012);
+/* natural fog: thick on the sea, thinner with height, patchy banks (works for every built-in material incl. sprites) */
+THREE.ShaderChunk.fog_pars_vertex='#ifdef USE_FOG\nvarying float vFogDepth;varying vec3 vFogW;\n#endif';
+THREE.ShaderChunk.fog_vertex='#ifdef USE_FOG\nvFogDepth=-mvPosition.z;vFogW=cameraPosition+transpose(mat3(viewMatrix))*mvPosition.xyz;\n#endif';
+THREE.ShaderChunk.fog_pars_fragment='#ifdef USE_FOG\nuniform vec3 fogColor;varying float vFogDepth;varying vec3 vFogW;\n#ifdef FOG_EXP2\nuniform float fogDensity;\n#else\nuniform float fogNear;uniform float fogFar;\n#endif\n#endif';
+THREE.ShaderChunk.fog_fragment=`#ifdef USE_FOG
+#ifdef FOG_EXP2
+ vec3 fgR=vFogW-cameraPosition;float fgD=length(fgR);float fgK=(fgR.y/max(fgD,1e-3))*.016*fgD;float fgH0=exp(-.016*max(cameraPosition.y,0.));
+ float fgHt=abs(fgK)>1e-3?fgH0*(1.-exp(-fgK))/fgK:fgH0;
+ float fgN=.84+.16*sin(vFogW.x*.011+sin(vFogW.z*.0073)*2.)*sin(vFogW.z*.009+sin(vFogW.x*.006)*1.7);
+ float fgDD=fogDensity*fgD;float fogFactor=1.-exp(-fgDD*fgDD*(.3+.7*clamp(fgHt,0.,1.5))*fgN);
+#else
+ float fogFactor=smoothstep(fogNear,fogFar,vFogDepth);
+#endif
+ gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,fogFactor);
+#endif`;
 const hemi=new THREE.HemisphereLight(0xbfd8ff,0x1a2a30,1);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffffff,2);scene.add(sun);scene.add(sun.target);
 sun.castShadow=true;sun.shadow.mapSize.set(QP.shadow||1024,QP.shadow||1024);Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:400});sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;
@@ -611,7 +631,7 @@ void gerstner(vec2 p,out vec3 d,out vec3 n,out float crest){
  {vec3 bl=(uBoatInv*vec4(p.x+d.x,d.y,p.y+d.z,1.)).xyz;float hs=clamp(bl.z/uBoatDim.x+.5,0.,1.);float hw=uBoatDim.y*.5*(hs<.55?1.-.1*pow(1.-hs/.55,2.):sqrt(max(0.,1.-pow((hs-.55)/.45,1.8))));
   float sd=max(abs(bl.x)-hw*1.02,abs(bl.z)-uBoatDim.x*.5);if(abs(bl.z)>uBoatDim.x*.5)sd=length(vec2(max(abs(bl.x)-hw,0.),abs(bl.z)-uBoatDim.x*.5));
   float mg=max(1.1,uBoatDim.y*.38);float w=1.-smoothstep(0.,mg,sd);
-  if(w>0.){vec3 wl=(uBoatM*vec4(bl.x,.04,bl.z,1.)).xyz;float cap=wl.y+.1*(1.-w);if(d.y>cap){d.y=mix(d.y,cap,w);crest*=1.-w;}d.xz*=1.-w*.85;n=normalize(mix(n,vec3(0.,1.,0.),w*.6));}}
+  if(w>0.){vec3 wl=(uBoatM*vec4(bl.x,.04,bl.z,1.)).xyz;float cap=wl.y+.1*(1.-w);if(d.y>cap){d.y=mix(d.y,cap,w);crest*=1.-w*.6;}d.xz*=1.-w*.85;n=normalize(mix(n,vec3(0.,1.,0.),w*.22));}}
 }`;
 // procedural tileable textures: ripple normal map + foam
 function tileTex(N,waves,fn){const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),im=x.createImageData(N,N),H=new Float32Array(N*N);
@@ -1027,7 +1047,7 @@ const BS_CODE={
  7:`float bh=0.;{vec3 P=vBP;vec3 q=P*28.;float dia=abs(fract(q.x+q.z)-.5)+abs(fract(q.x-q.z)-.5);float ns=smoothstep(.35,.45,dia);float d=smoothstep(.55,.85,bfb(P*2.+1.));diffuseColor.rgb*=.88+.18*ns;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.5,.5,.48),d*.15);bh+=ns*.35;BSR=1.15;BSM=0.;}`,
  8:`float bh=0.;{vec3 P=vBP;float spots=smoothstep(.66,.82,bfb(P*4.+2.))*.8+smoothstep(.9,.97,bn3(P*35.))*.6;float rs=smoothstep(.6,.9,bn3(vec3(P.x*30.+P.z*30.,P.y*1.2,1.)))*smoothstep(.4,.6,bfb(P*1.5));
   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.55,.58,.58),spots*.22+rs*.1);BSR=1.+spots*6.+rs*3.;}`};
-function boatSurface(mat,kind,opt={}){if(!mat||mat.userData.bsurf)return;mat.userData.bsurf=kind;const code=(BS_CODE[kind]||BS_CODE[0]).replace(/CHIP/g,(opt.chip??1).toFixed(2)).replace(/RUST/g,(opt.rust??1).toFixed(2)).replace(/HULL/g,(opt.hull??0).toFixed(1)).replace(/PROT/g,(opt.hull?1:.6).toFixed(1));
+function boatSurface(mat,kind,opt={}){if(!mat||mat.userData.bsurf!==undefined)return;mat.userData.bsurf=kind;const code=(BS_CODE[kind]||BS_CODE[0]).replace(/CHIP/g,(opt.chip??1).toFixed(2)).replace(/RUST/g,(opt.rust??1).toFixed(2)).replace(/HULL/g,(opt.hull??0).toFixed(1)).replace(/PROT/g,(opt.hull?1:.6).toFixed(1));
  const prev=mat.onBeforeCompile;mat.onBeforeCompile=(sh,r)=>{if(prev)prev(sh,r);sh.uniforms.uBoatInv=waveU.uBoatInv;
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vBP,vBN;uniform mat4 uBoatInv;').replace('#include <begin_vertex>','#include <begin_vertex>\n{vec4 wpB=modelMatrix*vec4(transformed,1.);vBP=(uBoatInv*wpB).xyz;vBN=normalize(mat3(uBoatInv)*(mat3(modelMatrix)*objectNormal));}');
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+BS_GLSL)
@@ -1036,7 +1056,7 @@ function boatSurface(mat,kind,opt={}){if(!mat||mat.userData.bsurf)return;mat.use
    .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nif(BSM>=0.)metalnessFactor=max(metalnessFactor,BSM);')
    .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=bumpN(-vViewPosition,normal,bh,'+(opt.bump??.006).toFixed(4)+');');};
  mat.customProgramCacheKey=()=>'bs'+kind+JSON.stringify(opt);mat.needsUpdate=true;}
-function boatSurfaceFor(mat,boatId){const n=mat.name||'';if(/^Light_/.test(n))return;const glassFibre=/^(R_|J_)/.test(n)||boatId==='rib'||boatId==='jet';
+function boatSurfaceFor(mat,boatId){const n=mat.name||'';if(/^(Light_|N_|TOW_|Tow_|WaterMask)/.test(n))return;const glassFibre=/^(R_|J_)/.test(n)||boatId==='rib'||boatId==='jet';
  if(/Deck/.test(n))return boatSurface(mat,3);
  if(/Rail|Steel/.test(n))return boatSurface(mat,4,{bump:.004});
  if(/Rubber|Hypalon/.test(n))return boatSurface(mat,5);
@@ -1055,9 +1075,9 @@ function useGLB(model,B,U){
   else if(o.material&&o.material.isMeshStandardMaterial){o.material.envMapIntensity=1.3;if(QT>0)boatSurfaceFor(o.material,B.id);const an=renderer.capabilities.getMaxAnisotropy();for(const k of['map','normalMap','roughnessMap','metalnessMap'])if(o.material[k]&&o.material[k].anisotropy!==an){o.material[k].anisotropy=an;o.material[k].needsUpdate=true;}}
   if(o.material===winM)boatSurface(winM,8);
   if(!o.material.isMeshBasicMaterial){o.castShadow=true;o.receiveShadow=true;}});
- const v=n=>{const o=find(n);return o?[o.position.x,o.position.y,o.position.z]:null;};
- U.flash=[find('Flash_R'),find('Flash_B')];U.radar=find('Radar');U.nav=[find('Nav_R'),find('Nav_G')];
- U.driver=v('Driver');U.slots=[];for(let i=0;i<8;i++){const s=v('Slot_'+i);if(s)U.slots.push(s);}U.mast=v('Spot');U.deckLamps=[[0,U.driver[1]+1.5,U.driver[2]]];U.cabin=B.id!=='rib'&&B.id!=='jet';U.glb=true;U.sledSeat=B.id==='jet';
+ root.updateMatrixWorld(true);const v=n=>{const o=find(n);if(!o)return null;const p=o.getWorldPosition(new THREE.Vector3());model.updateMatrixWorld(true);model.worldToLocal(p);return[p.x,p.y,p.z];};
+ U.flash=[find('Flash_R'),find('Flash_B')];{const fb=U.flash[0]||U.flash[1];if(!fb){const m=sph(.1,glow(0xff2030,6),0,(U.driver?U.driver[1]:1)+2.2,0,model,8,6);U.flash=[m,m];}else{U.flash[0]=U.flash[0]||fb;U.flash[1]=U.flash[1]||fb;}}U.radar=find('Radar');U.nav=[find('Nav_R'),find('Nav_G')];
+ U.driver=v('Driver');U.slots=[];for(let i=0;i<8;i++){const s=v('Slot_'+i);if(s)U.slots.push(s);}U.mast=v('Spot')||[0,(U.driver?U.driver[1]:1)+2,0];U.deckLamps=[[0,U.driver[1]+1.5,U.driver[2]]];U.cabin=!['rib','jet','rhib'].includes(B.id);U.glb=true;U.sledSeat=B.id==='jet';
 }
 function buildBoat(B){
  const g=new THREE.Group(),model=new THREE.Group();g.add(model);const U={lights:[],slots:[],flash:[]};
@@ -1234,9 +1254,11 @@ function railing(x1,z1,x2,z2,y,h=1.05){const L=Math.hypot(x2-x1,z2-z1),n=Math.ma
  cyl(4,4.5,3,HM.concD,0,1.5,0,lh,24);for(let i=0;i<5;i++)cyl(1.7-i*.12,1.8-i*.12,3,i%2?HM.orange:HM.white,0,4.5+i*3,0,lh,20);
  cyl(1.4,1.4,2,HM.glass,0,20,0,lh);cyl(2.2,2.0,.25,HM.iron,0,19,0,lh,24);const cone=new THREE.Mesh(new THREE.ConeGeometry(1.7,1.6,20),HM.orange);cone.position.y=21.8;lh.add(cone);
  {const rg2=new THREE.TorusGeometry(2.1,.04,4,32);for(const y of[19.6,20.1]){const t=new THREE.Mesh(rg2,HM.steel);t.rotation.x=Math.PI/2;t.position.y=y;lh.add(t);}}
- const beam=new THREE.Mesh(new THREE.ConeGeometry(14,160,24,6,true),new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
-  vertexShader:'varying float vL;varying vec3 vN,vV;void main(){vL=clamp((80.-position.y)/160.,0.,1.);vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',
-  fragmentShader:'varying float vL;varying vec3 vN,vV;void main(){float r=abs(dot(vN,vV));float f=pow(1.-vL,3.5)*(1.-smoothstep(.45,.8,vL));gl_FragColor=vec4(vec3(1.,.95,.8)*.2*f*r*r*(1.-r*r*.5),1.);}'}));
+ const LHU={uI:{value:1}};const beamMat=(R)=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,uniforms:LHU,
+  vertexShader:'varying float vL,vWY;varying vec3 vN,vV;void main(){vL=clamp((80.-position.y)/160.,0.,1.);vN=normalize(normalMatrix*normal);vec4 wp=modelMatrix*vec4(position,1.);vWY=wp.y;vec4 mv=viewMatrix*wp;vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',
+  fragmentShader:'uniform float uI;varying float vL,vWY;varying vec3 vN,vV;void main(){float r=abs(dot(vN,vV));float prof=pow(r,'+(R?'2.4':'1.5')+');float along=pow(1.-vL,2.)*(1.-smoothstep(.5,1.,vL))*smoothstep(0.,.05,vL);float gnd=smoothstep(.3,7.,vWY);float dz=1.+(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)*.06;gl_FragColor=vec4(vec3(1.,.95,.83)*('+(R?'.13':'.07')+'*along*prof*gnd*uI*dz),1.);}'});
+ const beam=new THREE.Mesh(new THREE.ConeGeometry(14,160,48,24,true),beamMat(0));{const core=new THREE.Mesh(new THREE.ConeGeometry(5.5,160,32,24,true),beamMat(1));beam.add(core);}
+ const lhGlare=new THREE.Sprite(new THREE.SpriteMaterial({map:SUNG.core.material.map,color:0xfff1d0,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,fog:false,opacity:0}));lhGlare.scale.setScalar(16);lhGlare.position.set(0,20,0);lh.add(lhGlare);harbor.userData.glare=lhGlare;harbor.userData.LHU=LHU;
  beam.rotation.z=Math.PI/2;beam.position.x=80;const bp=new THREE.Group();bp.position.y=20;bp.add(beam);lh.add(bp);harbor.userData.beam=bp;harbor.userData.beamMesh=beam;
  sph(.9,glow(0xfff6d0,8),0,20,0,lh,10,8);
  const lh2=new THREE.Group();lh2.position.set(-62,0,-108);harbor.add(lh2);cyl(3,3.4,3,HM.concD,0,1.5,0,lh2,20);cyl(1.1,1.3,9,M('#2f9e4f',{roughness:.5}),0,7,0,lh2,16);cyl(1.5,1.5,.2,HM.iron,0,11.6,0,lh2,16);sph(.7,glow(0x40ff70,6),0,12,0,lh2,8,6);
@@ -1297,7 +1319,7 @@ const FLAGS=[];
 function makeFlag(par,x,y,z,w,h,draw){const c=document.createElement('canvas');c.width=128;c.height=Math.round(128*h/w);draw(c.getContext('2d'),c.width,c.height);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
  const g=new THREE.PlaneGeometry(w,h,14,6);g.translate(w/2,0,0);const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:t,side:THREE.DoubleSide,roughness:.8}));const grp=new THREE.Group();grp.position.set(x,y,z);grp.add(m);par.add(grp);
  FLAGS.push({grp,g,base:g.attributes.position.array.slice(),w});return grp;}
-const _fq=new THREE.Quaternion(),_fe=new THREE.Euler();
+const _fq=new THREE.Quaternion(),_fe=new THREE.Euler();const _lhP=new THREE.Vector3(),_lhD=new THREE.Vector3(),_lhC=new THREE.Vector3(),_lhQ=new THREE.Quaternion();
 function animFlags(){const wind=.6+SEA.mainAmp*.5,ry=Math.atan2(-SEA.travel[1],SEA.travel[0]);
  for(const f of FLAGS){let py=0;if(f.grp.parent){f.grp.parent.getWorldQuaternion(_fq);_fe.setFromQuaternion(_fq,'YXZ');py=_fe.y;}f.grp.rotation.y=ry-py;
   const a=f.g.attributes.position.array,b=f.base;for(let i=0;i<a.length;i+=3){const x=b[i],k=x/f.w;a[i+2]=Math.sin(x*3.2-G.t*(5+wind*3)+b[i+1]*.8)*.18*k*wind;a[i+1]=b[i+1]-k*k*.15/wind;}f.g.attributes.position.needsUpdate=true;f.g.computeVertexNormals();}}
@@ -1510,9 +1532,43 @@ const dropRing=new THREE.Mesh(new THREE.RingGeometry(DROP.r-1,DROP.r,48),new THR
 const buoys=[];for(let i=0;i<6;i++){const a=i/6*Math.PI*2;if(Math.cos(a)<-.7)continue;const b=new THREE.Group();b.position.set(DROP.x+Math.cos(a)*(DROP.r+1),0,DROP.z+Math.sin(a)*(DROP.r+1));cyl(.35,.5,1,M('#3fd68b'),0,.4,0,b,10);sph(.15,new THREE.MeshBasicMaterial({color:0x9effc8}),0,1.1,0,b,6,4);scene.add(b);buoys.push(b);}
 
 /* ================= PARTICLES: rain, spray ================= */
-const RAIN_N=QP.rain;const rainGeo=new THREE.BufferGeometry();const rainPos=new Float32Array(RAIN_N*6);rainGeo.setAttribute('position',new THREE.BufferAttribute(rainPos,3));
-const rainMat=new THREE.LineBasicMaterial({color:0xb8c6d2,transparent:true,opacity:.42});const rain=new THREE.LineSegments(rainGeo,rainMat);rain.frustumCulled=false;scene.add(rain);
-for(let i=0;i<RAIN_N;i++){const x=(Math.random()-.5)*120,y=Math.random()*60,z=(Math.random()-.5)*120;rainPos.set([x,y,z,x-.3,y-1.6,z],i*6);}
+const RAIN_N=QP.rain;
+/* realistic rain: camera-facing streak quads animated on the GPU, wind-slanted, thinner and fainter with distance, lit by lightning */
+const rainGeo=new THREE.InstancedBufferGeometry();rainGeo.setAttribute('position',new THREE.Float32BufferAttribute([-1,0,0,1,0,0,1,1,0,-1,0,0,1,1,0,-1,1,0],3));
+{const o=new Float32Array(RAIN_N*4);for(let i=0;i<RAIN_N*4;i++)o[i]=Math.random();rainGeo.setAttribute('aOff',new THREE.InstancedBufferAttribute(o,4));rainGeo.instanceCount=RAIN_N;}
+const rainMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,opacity:.42,uniforms:{uT:{value:0},uCam:{value:new THREE.Vector3()},uVel:{value:new THREE.Vector3(0,-26,0)},uBox:{value:new THREE.Vector3(80,46,80)},uOp:{value:.42},uCol:{value:new THREE.Color(0xc2ccd6)},uFlash:{value:0}},
+ vertexShader:'attribute vec4 aOff;uniform float uT;uniform vec3 uCam,uVel,uBox;varying vec2 vC;varying float vA,vD;void main(){float s=.78+aOff.w*.44;vec3 v=uVel*s;vec3 lo=uCam-vec3(uBox.x*.5,uBox.y*.42,uBox.z*.5);vec3 p=lo+mod(aOff.xyz*uBox+v*uT-lo,uBox);vec3 d=normalize(v);float L=clamp(length(v)*.05,.6,1.9);vec3 tc=uCam-p;float dist=length(tc);vec3 sd=normalize(cross(d,tc/max(dist,.01)));float w=.016+dist*.0026;vec3 wp=p+sd*position.x*w-d*position.y*L;vC=position.xy;vD=dist;vA=smoothstep(.8,4.,dist)*(1.-smoothstep(uBox.x*.32,uBox.x*.5,dist));gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);}',
+ fragmentShader:'uniform float uOp,uFlash;uniform vec3 uCol;varying vec2 vC;varying float vA,vD;void main(){float x=1.-abs(vC.x);float a=x*x*smoothstep(0.,.3,vC.y)*(1.-smoothstep(.55,1.,vC.y))*vA*uOp*1.5*(.5+.5*smoothstep(38.,3.,vD));if(a<.004)discard;gl_FragColor=vec4(uCol*(1.+uFlash*3.),a);}'});
+const rain=new THREE.Mesh(rainGeo,rainMat);rain.frustumCulled=false;rain.renderOrder=5;scene.add(rain);let rainT=0;
+const RSPL_N=[50,110,220,300][QT];const rsGeo=new THREE.BufferGeometry();const rsPos=new Float32Array(RSPL_N*3),rsCol=new Float32Array(RSPL_N*3),rsLife=new Float32Array(RSPL_N).fill(9);
+rsGeo.setAttribute('position',new THREE.BufferAttribute(rsPos,3));rsGeo.setAttribute('color',new THREE.BufferAttribute(rsCol,3));
+const rsTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=5;x.beginPath();x.ellipse(32,32,24,24,0,0,6.283);x.stroke();const g=x.createRadialGradient(32,32,0,32,32,10);g.addColorStop(0,'rgba(255,255,255,.8)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
+const rainSplash=new THREE.Points(rsGeo,new THREE.PointsMaterial({size:.28,map:rsTex,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true}));rainSplash.frustumCulled=false;scene.add(rainSplash);let rsI=0;
+function updRain(dt){rainSplash.visible=rain.visible;if(!rain.visible)return;rainT+=dt;const u=rainMat.uniforms,wk=3+SEA.mainAmp*2.2;u.uT.value=rainT;u.uCam.value.copy(camera.position);u.uVel.value.set(SEA.travel[0]*wk,-26,SEA.travel[1]*wk);u.uOp.value=rainMat.opacity;u.uFlash.value=skyU.uFlash.value;
+ const life=.32,spawn=Math.min(RSPL_N,Math.ceil(RSPL_N/life*dt));const cx=camera.position.x,cz=camera.position.z;
+ for(let n=0;n<spawn;n++){const k=rsI;rsI=(rsI+1)%RSPL_N;const a=Math.random()*6.283,r=1.5+Math.sqrt(Math.random())*26,x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r;rsPos[k*3]=x;rsPos[k*3+1]=heightAt(x,z)+.03;rsPos[k*3+2]=z;rsLife[k]=Math.random()*.08;}
+ for(let k=0;k<RSPL_N;k++){rsLife[k]+=dt;const f=rsLife[k]<life?(1-rsLife[k]/life)*.55*(.6+rainMat.opacity):0;rsCol[k*3]=rsCol[k*3+1]=rsCol[k*3+2]=f;}
+ rsGeo.attributes.position.needsUpdate=true;rsGeo.attributes.color.needsUpdate=true;rainSplash.material.size=.22+SEA.mainAmp*.04;}
+/* lightning: branched bolt from the cloud base down to the sea, flicker, impact glow and delayed thunder */
+const boltMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,uniforms:{uI:{value:0}},
+ vertexShader:'attribute float aW;varying float vW;void main(){vW=aW;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'uniform float uI;varying float vW;void main(){float c=1.-abs(vW);float core=smoothstep(.62,.95,c);float glow=c*c*c*.5;gl_FragColor=vec4(vec3(.78,.85,1.)*(core*2.6+glow)*uI,1.);}'});
+const boltGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:SUNG.core.material.map,color:0xbfd4ff,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,fog:false,opacity:0}));boltGlow.renderOrder=6;scene.add(boltGlow);
+const BOLT={mesh:null,t:9,life:.42,seq:[]};
+function boltPath(a,b,n,jit){let pts=[a.clone(),b.clone()];for(let it=0;it<n;it++){const np=[pts[0]];for(let i=1;i<pts.length;i++){const p=pts[i-1],q=pts[i];const m=p.clone().lerp(q,.42+Math.random()*.16);const L=p.distanceTo(q)*jit;m.x+=(Math.random()-.5)*L;m.z+=(Math.random()-.5)*L;m.y+=(Math.random()-.5)*L*.3;np.push(m,q);}pts=np;}return pts;}
+function ribbon(pts,w,cam,pos,aw,idx,taper){const base=pos.length/3;const t=new THREE.Vector3(),sd=new THREE.Vector3(),tc=new THREE.Vector3();
+ for(let i=0;i<pts.length;i++){const p=pts[i];t.subVectors(pts[Math.min(i+1,pts.length-1)],pts[Math.max(i-1,0)]).normalize();tc.subVectors(cam,p).normalize();sd.crossVectors(t,tc).normalize();const ww=w*(taper?1-i/pts.length*.7:1);
+  pos.push(p.x+sd.x*ww,p.y+sd.y*ww,p.z+sd.z*ww,p.x-sd.x*ww,p.y-sd.y*ww,p.z-sd.z*ww);aw.push(1,-1);if(i>0){const k=base+(i-1)*2;idx.push(k,k+1,k+2,k+1,k+3,k+2);}}}
+function strikeBolt(){const cam=camera.position;const fw=new THREE.Vector3();camera.getWorldDirection(fw);const yaw=Math.atan2(fw.x,fw.z)+(Math.random()-.5)*1.1;const d=140+Math.random()*360;
+ const tgt=new THREE.Vector3(cam.x+Math.sin(yaw)*d,0,cam.z+Math.cos(yaw)*d);tgt.y=heightAt(tgt.x,tgt.z);const top=new THREE.Vector3(tgt.x+(Math.random()-.5)*120,230+Math.random()*60,tgt.z+(Math.random()-.5)*120);
+ const main=boltPath(top,tgt,6,.32);const pos=[],aw=[],idx=[];const w=1.4+d*.004;ribbon(main,w,cam,pos,aw,idx,false);
+ const nb=2+Math.floor(Math.random()*4);for(let b=0;b<nb;b++){const i0=Math.floor(main.length*(.1+Math.random()*.5));const s0=main[i0];const e=s0.clone().add(new THREE.Vector3((Math.random()-.5)*160,-40-Math.random()*90,(Math.random()-.5)*160));ribbon(boltPath(s0,e,4,.4),w*.55,cam,pos,aw,idx,true);}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('aW',new THREE.Float32BufferAttribute(aw,1));g.setIndex(idx);
+ if(BOLT.mesh){scene.remove(BOLT.mesh);BOLT.mesh.geometry.dispose();}BOLT.mesh=new THREE.Mesh(g,boltMat);BOLT.mesh.frustumCulled=false;BOLT.mesh.renderOrder=6;scene.add(BOLT.mesh);
+ BOLT.t=0;BOLT.life=.38+Math.random()*.3;BOLT.seq=[[0,1],[.05,.15],[.09,.95],[.16,.3],[.21,.8],[.3,.25]];boltGlow.position.set(tgt.x,tgt.y+4,tgt.z);boltGlow.scale.setScalar(30+d*.05);BOLT.d=d;
+ G.flash=Math.min(.95,.32+90/d);thunder(Math.min(3.2,d/343));if(d<330)emitSpray(tgt.x,tgt.y+.3,tgt.z,0,6,0,40,8);}
+window.__strike=strikeBolt;window.__BOLT=BOLT;function updBolt(dt){if(!BOLT.mesh)return;BOLT.t+=dt;let I=0;for(const [t0,v] of BOLT.seq)if(BOLT.t>=t0)I=v;I*=1-Math.min(1,BOLT.t/BOLT.life);
+ if(BOLT.t>BOLT.life){scene.remove(BOLT.mesh);BOLT.mesh.geometry.dispose();BOLT.mesh=null;I=0;}boltMat.uniforms.uI.value=I;boltGlow.material.opacity=Math.min(1,I*1.4);}
 const SP_N=1600;const spGeo=new THREE.BufferGeometry();const spPos=new Float32Array(SP_N*3),spVel=new Float32Array(SP_N*3),spLife=new Float32Array(SP_N);spGeo.setAttribute('position',new THREE.BufferAttribute(spPos,3));
 const dotTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.4,'rgba(255,255,255,.5)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
 const spray=new THREE.Points(spGeo,new THREE.PointsMaterial({color:0xdfeef2,size:.22,map:dotTex,transparent:true,opacity:.38,depthWrite:false}));spray.frustumCulled=false;scene.add(spray);let spIdx=0;
@@ -1682,7 +1738,7 @@ function applyEnv(key){
  sun.position.copy(dir).multiplyScalar(500);sun.color.set(E.sun);sun.intensity=E.si;hemi.intensity=E.hemi*(QT===0?1.55:1);hemi.color.set(E.hor).lerp(new THREE.Color('#ffffff'),.4);hemi.groundColor.set(E.water);
  scene.fog.color.set(E.fog);scene.fog.density=E.fd;waterMat.color.set(E.water);farMat.color.set(E.water).multiplyScalar(.9);
  renderer.toneMappingExposure=E.exp;waveU.uSkyH.value.set(E.hor).multiplyScalar(E.si>=1?1:.45);waveU.uSkyZ.value.set(E.top||E.hor).multiplyScalar(E.si>=1?1:.45);{const lc=new THREE.Color(E.hor).lerp(new THREE.Color('#ffffff'),.55).multiplyScalar(E.si>=1?1:key.includes('malam')?.32:.7);slMat.uniforms.uCol.value.copy(lc);slMat.uniforms.uSunC.value.set(E.sun).multiplyScalar(E.si>=1?1:.25);}skyU.uUsePhoto.value=0;bakeEnv();usePhotoSky(key,bakeEnv);G.nightK=E.si<1?1:0;winM.emissiveIntensity=E.si<1?1.0:(key==='senja'?.45:0);rainMat.opacity=key==='badaimalam'?.3:.42;if(bloom){bloom.strength=E.si<1?.5:.42;bloom.threshold=E.si<1?.8:.84;bloom.radius=.6;}stars.visible=!!E.stars;rain.visible=!!E.rain;
- const night=key.includes('malam');harbor.userData.beamMesh.visible=night||key==='badai';
+ const night=key.includes('malam');harbor.userData.beamMesh.visible=night||key==='badai'||key==='kabut';if(harbor.userData.LHU)harbor.userData.LHU.uI.value=key==='kabut'?1.5:key.includes('badai')?1.35:1;
  if(AU.ctx){AU.wind.gain.setTargetAtTime((E.rain?.12:.03)+SEA.mainAmp*.04,AU.ctx.currentTime,.5);AU.rain.gain.setTargetAtTime(E.rain?E.rain*.09:0,AU.ctx.currentTime,.5);}
 }
 function clearSurvivors(){G.surv.forEach(s=>{scene.remove(s.obj);endRescue(s);});G.surv=[];G.debris.forEach(d=>scene.remove(d));G.debris=[];}
@@ -1785,7 +1841,7 @@ const menu=$('menu'),hud=$('hud');
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function fmtT(s){s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
 /* ===== economy: money + stars, boat shop, coming-soon units ===== */
-const PRICE={patrol:0,rib:750000,jet:1500000,heavy:5000000};
+const PRICE={jet:600000,rib:900000,tow:1500000,rhib:2200000,patrol:0,coastguard:4500000,heavy:9000000,errv:18000000};
 const SOON=[
  {id:'s40',name:'Kapal SAR Kelas 40 m',desc:'Kapal penyelamat lepas pantai dengan helipad, rumah sakit kecil dan derek MOB. Tahan gelombang 9 meter.',art:'s40'},
  {id:'hover',name:'Hovercraft Penyelamat',desc:'Melayang di atas air dan lumpur. Bisa langsung naik ke pantai dan karang dangkal.',art:'hover'},
@@ -1794,10 +1850,13 @@ const rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
 function econInit(){if(SAVE.money==null){const st=Object.values(SAVE.best||{}).reduce((a,b)=>a+(b.stars||0),0);SAVE.money=500000+st*250000;}
  if(!SAVE.owned){SAVE.owned={patrol:1};for(const b of Object.values(SAVE.best||{}))if(b.boat)SAVE.owned[b.boat]=1;}
  if(!SAVE.owned[SAVE.boat])SAVE.boat='patrol';store();}
-function missionReward(m,win,stars,prevStars,frac){const d=m.diff,per=100000*(1+d*.5);const rows=[];
- rows.push(['Korban diselamatkan',G.delivered*per*(win?1:.5)]);
- if(win)rows.push(['Bonus waktu',Math.round(frac*200000*d/1000)*1000]);
- if(win&&stars>prevStars)rows.push([`Bintang baru (${stars-prevStars})`,(stars-prevStars)*150000*d]);
+const REPLAY_K=.25;
+function missionPay(m){const d=m.diff,n=m.cl.reduce((a,c)=>a+c.n,0);return{per:90000+d*60000,time:150000*d,star:120000+d*90000,n};}
+function missionMax(m,replay){const P=missionPay(m),k=replay?REPLAY_K:1;return Math.round((P.n*P.per+P.time*.6+(replay?0:3*P.star))*k/1000)*1000;}
+function missionReward(m,win,stars,prevStars,frac){const P=missionPay(m),rows=[];const replay=prevStars>=3,k=replay?REPLAY_K:1;
+ rows.push([replay?'Korban diselamatkan (ulangan ★★★, 25%)':'Korban diselamatkan',Math.round(G.delivered*P.per*(win?1:.5)*k/1000)*1000]);
+ if(win)rows.push(['Bonus waktu',Math.round(frac*P.time*k/1000)*1000]);
+ if(win&&stars>prevStars)rows.push([`Bintang baru (${stars-prevStars})`,(stars-prevStars)*P.star]);
  return rows.filter(r=>r[1]>0);}
 function silhouette(kind){const o='#ff5f14';
  const s={s40:`<path d="M20 120h300l-26 30H52z" /><path d="M70 120V92h150v28" /><path d="M110 92V66h80v26" /><path d="M140 66V36h6v30M128 48h30" stroke="${o}" stroke-width="2" fill="none"/><path d="M220 112h80v8h-80z"/><circle cx="262" cy="104" r="12" fill="none" stroke="${o}" stroke-width="2"/><text x="256" y="108" font-size="10" fill="${o}" font-family="Chakra Petch">H</text>`,
@@ -1805,7 +1864,7 @@ function silhouette(kind){const o='#ff5f14';
   cat:`<path d="M30 132h120l-12 14H44zM190 132h120l-12 14H204z"/><path d="M40 132l20-18h220l20 18" /><path d="M90 114V86h140v28"/><path d="M120 86V64h80v22"/><path d="M168 64V40h4v24"/>`}[kind];
  return `<svg viewBox="0 0 340 170" class="sil" aria-hidden="true"><defs><linearGradient id="silg_${kind}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a33"/><stop offset="1" stop-color="#05090c"/></linearGradient></defs><rect width="340" height="170" fill="#03080b"/><path d="M0 150c40-6 80 6 120 0s80-6 120 0 70 6 100 0v20H0z" fill="#06141c"/><g fill="url(#silg_${kind})" stroke="rgba(255,120,50,.55)" stroke-width="1.4">${s}</g></svg>`;}
 function renderShips(){
- const mx={max:44,turn:.95,stab:1.75,cap:14};
+ const mx={max:44,turn:.95,stab:2.4,cap:30};
  const cards=BOATS.map(b=>{const own=!!SAVE.owned[b.id],price=PRICE[b.id]||0,can=SAVE.money>=price;
   return `<div class="card ship${b.id===G.boatDef.id?' sel':''}${own?'':' locked'}" data-boat="${b.id}" role="button" tabindex="0"><img src="assets/thumb_${b.id}.jpg?v=${APP_VERSION}" alt="" loading="lazy"><div class="si"><h3>${esc(b.name)}${own?'':` <em>${rp(price)}</em>`}</h3><p>${esc(b.desc)}</p>
   ${[['Kecepatan',b.max/mx.max,b.max+' kn'],['Kelincahan',b.turn/mx.turn],['Stabilitas',b.stab/mx.stab],['Kapasitas',b.cap/mx.cap,b.cap+' orang']].map(([l,v,t])=>`<div class="stat"><span>${l}${t?' · '+t:''}</span><b><i style="width:${Math.round(v*100)}%"></i></b></div>`).join('')}
@@ -1820,13 +1879,13 @@ function goTab(t){const btn=document.querySelector(`.tabs button[data-tab=${t}]`
 
 function clusterPos(c){const b=c.b*Math.PI/180;return [Math.sin(b)*c.d,-112-Math.cos(b)*c.d];}
 function renderMissions(){
- const list=MISSIONS.map((m,i)=>{const b=SAVE.best[i],n=m.cl.reduce((a,c)=>a+c.n,0);return`<button class="mrow${i===G.mi?' sel':''}" data-mis="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><span><h4>${esc(m.name)}</h4><small>${ENVNAME[m.env]} · ${n} korban · ${'●'.repeat(m.diff)}${'○'.repeat(5-m.diff)}</small></span><span class="st${b?'':' none'}">${b?'★'.repeat(b.stars)+'☆'.repeat(3-b.stars):'☆☆☆'}</span></button>`;}).join('');
+ const list=MISSIONS.map((m,i)=>{const b=SAVE.best[i],n=m.cl.reduce((a,c)=>a+c.n,0);return`<button class="mrow${i===G.mi?' sel':''}" data-mis="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><span><h4>${esc(m.name)}</h4><small>${ENVNAME[m.env]} · ${n} korban · ${'●'.repeat(m.diff)}${'○'.repeat(5-m.diff)}</small></span><span class="st${b?'':' none'}${b&&b.stars>=3?' max':''}">${b?'★'.repeat(b.stars)+'☆'.repeat(3-b.stars):'☆☆☆'}</span></button>`;}).join('');
  const m=MISSIONS[G.mi],b=SAVE.best[G.mi],n=m.cl.reduce((a,c)=>a+c.n,0),cur=Math.hypot(...m.cur);
  const det=`<div class="mdet"><div class="hd"><div><small>MISI ${String(G.mi+1).padStart(2,'0')} · KESULITAN ${m.diff}/5</small><h3>${esc(m.name)}</h3></div><span class="diff">${[1,2,3,4,5].map(k=>`<i class="${k<=m.diff?'on':''}"></i>`).join('')}</span></div>
   <canvas id="mapC" aria-label="Peta taktis misi ${esc(m.name)}" role="img"></canvas>
   <p class="brief">${esc(m.brief)}</p>
   <div class="tags"><span>${ENVNAME[m.env]}</span><span>Ombak ${(m.sea.amp*2).toFixed(1).replace('.',',')} m dari ${compassName(m.sea.from)}</span><span>${n} korban di ${m.cl.length} zona</span><span>Batas waktu ${fmtT(m.time)}</span>${cur>.3?`<span>Arus ${cur.toFixed(1).replace('.',',')} m/dtk</span>`:''}${m.debris?'<span>Ada puing</span>':''}</div>
-  ${b?`<div class="best">Rekor terbaik: ${'★'.repeat(b.stars)}${'☆'.repeat(3-b.stars)} · sisa waktu ${fmtT(b.left)}</div>`:''}
+  ${b?`<div class="best">Rekor terbaik: ${'★'.repeat(b.stars)}${'☆'.repeat(3-b.stars)} · sisa waktu ${fmtT(b.left)}</div>`:''}<div class="best pay">${b&&b.stars>=3?`Sudah ★★★ · main ulang tetap bisa, hadiah 25%: hingga <b>${rp(missionMax(m,true))}</b>`:`Hadiah hingga <b>${rp(missionMax(m,false))}</b>${b?' (termasuk bintang yang belum didapat)':''}`}</div>
   <div class="boatpick"><span>Kapal: <b>${esc(G.boatDef.name)}</b> · muat ${G.boatDef.cap} korban${G.boatDef.cap<n?' (perlu bolak-balik)':''}</span><button type="button" id="goShips">Lanjut pilih kapal ▶</button></div></div>`;
  $('tab-missions').innerHTML=`<div><h2>Pilih misi</h2><p class="sub" style="margin:2px 0 10px">${MISSIONS.length} operasi penyelamatan, dari latihan pagi sampai badai malam.</p><div class="mlist">${list}</div></div>${det}`;
  const sel=$('tab-missions').querySelector('.mrow.sel');if(sel)sel.scrollIntoView({block:'nearest',inline:'nearest'});
@@ -2174,7 +2233,7 @@ function simBoat(dt){
   const lk=clamp(B.len/14,.18,1.6),lk2=lk*lk;U.spot.intensity=on?(G.nightK?2600*lk:400*lk):0;const nk=G.nightK&&!G.capsized;U.deckLight.intensity=nk?9*lk2:0;
   if(U.barL){U.barL[0].intensity=nk&&fl?38*lk2:0;U.barL[1].intensity=nk&&!fl?48*lk2:0;}}U.lamp.material.color.setHex(G.spotOn?0xfff6d8:0x555555).multiplyScalar(G.spotOn?3:1);if(U.cone)U.cone.visible=G.spotOn&&!G.capsized;
  // audio engine
- if(AU.ctx){const th=Math.abs(G.thr),rpm=30+th*65+Math.abs(G.u)*1.2;const T=AU.ctx.currentTime;AU.e1.frequency.setTargetAtTime(rpm*(B.id==='heavy'?.6:B.id==='jet'?1.6:1),T,.1);AU.e2.frequency.setTargetAtTime(rpm*1.51*(B.id==='jet'?1.6:1),T,.1);AU.eLP.frequency.setTargetAtTime(250+th*900,T,.1);AU.eG.gain.setTargetAtTime(G.capsized?0:.05+th*.11,T,.1);
+ if(AU.ctx){const th=Math.abs(G.thr),rpm=30+th*65+Math.abs(G.u)*1.2;const T=AU.ctx.currentTime;const ep=B.id==='jet'?1.6:B.len>40?.45:B.len>20?.6:B.len>15?.8:1;AU.e1.frequency.setTargetAtTime(rpm*ep,T,.1);AU.e2.frequency.setTargetAtTime(rpm*1.51*(B.id==='jet'?1.6:1),T,.1);AU.eLP.frequency.setTargetAtTime(250+th*900,T,.1);AU.eG.gain.setTargetAtTime(G.capsized?0:.05+th*.11,T,.1);
   const sf=setFactor(SEA.time);AU.ocean.gain.setTargetAtTime(.18+SEA.mainAmp*.16*sf,T,.3);AU.surf.gain.setTargetAtTime(.03+SEA.mainAmp*.04*sf+Math.abs(G.u)*.004,T,.2);AU.windF.frequency.setTargetAtTime(400+Math.sin(G.t*.4)*200+Math.sin(G.t*1.3)*80,T,.2);}
  return{relFrom,broad,sev};
 }
@@ -2245,7 +2304,7 @@ function events(dt,info){
  if(G.danger>.35&&!G.capsized)warn('roll',9,()=>radio(`${G.boatDef.call}, kapal Anda oleng berat! Putar haluan menghadap ombak!`,'POS SAR',true));
  if(G.time<60&&G.time>59-dt*2)radio(`${G.boatDef.call}, waktu operasi tinggal satu menit!`,'POS SAR',true);
  // lightning
- if(G.env.light){G.nextBolt-=dt;if(G.nextBolt<0){G.nextBolt=6+Math.random()*12;G.flash=1;thunder(.4+Math.random()*1.8);}}
+ if(G.env.light){G.nextBolt-=dt;if(G.nextBolt<0){G.nextBolt=5+Math.random()*11;strikeBolt();}}
  G.flash=Math.max(0,G.flash-dt*3);const f=G.flash>0?(Math.random()<.6?G.flash:G.flash*.3):0;skyU.uFlash.value=f;hemi.intensity=G.env.hemi*(QT===0?1.55:1)+f*2.5;
 }
 const _camWant=new THREE.Vector3(),_camLook=new THREE.Vector3();
@@ -2352,15 +2411,13 @@ function frame(now){
   if(!G.allSafe)G.time-=dt;if(G.time<=0&&!G.allSafe){G.time=0;endMission(false,'Waktu operasi habis sebelum semua korban dibawa ke dermaga. Coba kapal yang lebih cepat atau rute yang lebih pendek.');}events(dt,info);updateHUD(info);}
  else if(G.state==='menu'){for(const s of G.surv){const d=waveDisp(s.x,s.z);s.obj.position.set(s.x+d.x,d.y-.28,s.z+d.z);animSwim(s.P,G.t,s.ph,0,0);}if(G.env){G.flash=Math.max(0,G.flash-dt*3);skyU.uFlash.value=0;hemi.intensity=G.env.hemi;}}
  if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').style.opacity=0;}
- // rain follows camera
- if(rain.visible){const p=rainPos,cx=camera.position.x,cy=camera.position.y,cz=camera.position.z,sp=dt*38,wx=SEA.travel[0]*sp*.35,wz=SEA.travel[1]*sp*.35;for(let i=0;i<RAIN_N;i++){const k=i*6;p[k+1]-=sp;p[k+4]-=sp;p[k]+=wx;p[k+3]+=wx;p[k+2]+=wz;p[k+5]+=wz;
-  if(p[k+1]<cy-25||Math.abs(p[k]-cx)>60||Math.abs(p[k+2]-cz)>60){const x=cx+(Math.random()-.5)*120,y=cy+Math.random()*40+5,z=cz+(Math.random()-.5)*120;p[k]=x;p[k+1]=y;p[k+2]=z;p[k+3]=x-.3;p[k+4]=y-1.6;p[k+5]=z;}}rainGeo.attributes.position.needsUpdate=true;}
+ updRain(dt);updBolt(dt);
  if(G.state==='play'&&SEA.mainAmp>.7){const sf=setFactor(SEA.time);for(let k=0;k<QP.spray;k++){const a=Math.random()*6.283,r=8+Math.random()*140,x=camera.position.x+Math.cos(a)*r,z=camera.position.z+Math.sin(a)*r;const d=waveDisp(x,z);
   const crest=d.y/(SEA.mainAmp*sf*1.6+.01);if(crest>.58&&Math.random()<.6){const ws=3+SEA.mainAmp*1.6;emitSplash(x+d.x,d.y+.15,z+d.z,SEA.travel[0]*ws,1.6+SEA.mainAmp*.9,SEA.travel[1]*ws,10+SEA.mainAmp*10,2.5+SEA.mainAmp,.7+SEA.mainAmp*.25,1.4);if(Math.random()<.35)emitMist(x+d.x,d.y+.3,z+d.z,SEA.travel[0]*5,2+SEA.mainAmp,SEA.travel[1]*5,2,3,3+SEA.mainAmp,2.2);}}}
  updMist(dt);updSplash(dt);updWake(dt);
  for(let i=0;i<SP_N;i++){if(spLife[i]<=0)continue;spLife[i]-=dt;const k=i*3;spVel[k+1]-=9.8*dt;spPos[k]+=spVel[k]*dt;spPos[k+1]+=spVel[k+1]*dt;spPos[k+2]+=spVel[k+2]*dt;if(spLife[i]<=0)spPos[k+1]=-999;}spGeo.attributes.position.needsUpdate=true;
  // harbour animation
- if(WORLD.uCity)updWorld(dt);updSunGlare();animFlags();harbor.userData.beam.rotation.y=G.t*.9;const af=Math.floor(G.t*5)%2;harbor.userData.amb[0].material.color.setHex(af?0xff2030:0x300008).multiplyScalar(af?5:1);harbor.userData.amb[1].material.color.setHex(af?0x100830:0x2050ff).multiplyScalar(af?1:6);
+ if(WORLD.uCity)updWorld(dt);updSunGlare();animFlags();harbor.userData.beam.rotation.y=G.t*.9;{const hb=harbor.userData,gl=hb.glare;if(gl&&hb.beamMesh.visible){const bw=hb.beam;bw.getWorldPosition(_lhP);_lhD.set(1,0,0).applyQuaternion(bw.getWorldQuaternion(_lhQ));const k=Math.max(0,_lhD.dot(_lhC.subVectors(camera.position,_lhP).normalize()));gl.material.opacity=Math.pow(k,10)*.95+.12;gl.scale.setScalar(10+Math.pow(k,4)*26);}else if(gl)gl.material.opacity=0;}const af=Math.floor(G.t*5)%2;harbor.userData.amb[0].material.color.setHex(af?0xff2030:0x300008).multiplyScalar(af?5:1);harbor.userData.amb[1].material.color.setHex(af?0x100830:0x2050ff).multiplyScalar(af?1:6);
  waveU.uDrop.value.set(DROP.x,DROP.z,DROP.r,G.state==='intro'?0:G.onboard>0?.55+.3*Math.sin(G.t*4):.35);
  for(const b of buoys){b.position.y=heightAt(b.position.x,b.position.z)-.1;}
  if(G.chBuoys)for(const b of G.chBuoys){const [x,z]=b.userData.base;b.position.y=heightAt(x,z)-.9;b.rotation.z=Math.sin(G.t*.9+x)*.08;b.rotation.x=Math.cos(G.t*.7+z)*.08;}
