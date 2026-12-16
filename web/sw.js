@@ -1,10 +1,2 @@
-// SAR Patrol service worker: works offline after the first visit and never serves a stale game version.
-const CACHE='sarpatrol-v0.0.16';
-self.addEventListener('install',e=>{self.skipWaiting();});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET')return;
- // always ask the network first for the page and version file, fall back to cache when offline
- if(u.pathname.endsWith('/')||u.pathname.endsWith('index.html')||u.pathname.endsWith('version.json')){
-  e.respondWith(fetch(e.request,{cache:'no-store'}).then(r=>{const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c));return r;}).catch(()=>caches.match(e.request,{ignoreSearch:true})));return;}
- // versioned assets and libraries: cache first
- e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request).then(r=>{if(r.ok||r.type==='opaque'){const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c));}return r;})));});
+/*! SAR Patrol: Misi Samudra (c) 2026 ARnamaku. Semua hak dilindungi. Dilarang menyalin, mengubah atau menerbitkan ulang kode dan aset tanpa izin tertulis. */
+const CACHE="sarpatrol-v0.0.17";self.addEventListener("install",e=>{self.skipWaiting()}),self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(e=>Promise.all(e.filter(e=>e!==CACHE).map(e=>caches.delete(e)))).then(()=>self.clients.claim()))}),self.addEventListener("fetch",e=>{const t=new URL(e.request.url);"GET"===e.request.method&&(t.pathname.endsWith("/")||t.pathname.endsWith("index.html")||t.pathname.endsWith("version.json")?e.respondWith(fetch(e.request,{cache:"no-store"}).then(t=>{const n=t.clone();return caches.open(CACHE).then(t=>t.put(e.request,n)),t}).catch(()=>caches.match(e.request,{ignoreSearch:!0}))):e.respondWith(caches.match(e.request).then(t=>t||fetch(e.request).then(t=>{if(t.ok||"opaque"===t.type){const n=t.clone();caches.open(CACHE).then(t=>t.put(e.request,n))}return t}))))});
