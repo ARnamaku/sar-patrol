@@ -1,0 +1,23 @@
+{
+  "appId": "io.github.arnamaku.sarpatrol",
+  "appName": "SAR Patrol",
+  "webDir": "web",
+  "backgroundColor": "#02080c",
+  "server": {
+    "url": "https://arnamaku.github.io/sar-patrol/",
+    "cleartext": false,
+    "androidScheme": "https",
+    "allowNavigation": [
+      "arnamaku.github.io"
+    ]
+  },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false,
+    "captureInput": false
+  },
+  "ios": {
+    "contentInset": "never",
+    "webContentsDebuggingEnabled": false
+  }
+}

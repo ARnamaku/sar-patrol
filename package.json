@@ -1,0 +1,100 @@
+{
+  "name": "sar-patrol",
+  "productName": "SAR Patrol",
+  "version": "0.0.17",
+  "description": "SAR Patrol: Misi Samudra - game penyelamatan laut 3D",
+  "author": "ARnamaku",
+  "license": "SEE LICENSE IN LICENSE",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:linux": "electron-builder --linux --publish never",
+    "cap:sync": "cap sync",
+    "android": "cap sync android && cd android && ./gradlew assembleRelease",
+    "ios": "cap sync ios"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/assets": "^4.0.0"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/ios": "^9.2.0"
+  },
+  "build": {
+    "appId": "io.github.arnamaku.sarpatrol",
+    "productName": "SAR Patrol",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**",
+      "web/**",
+      "app.config.json",
+      "package.json",
+      "build/icon.png"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "SAR-Patrol-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "SAR Patrol",
+      "artifactName": "SAR-Patrol-Setup-${version}.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.games",
+      "icon": "build/icon.png",
+      "artifactName": "SAR-Patrol-${version}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Game",
+      "icon": "build/icon.png",
+      "maintainer": "ARnamaku",
+      "artifactName": "SAR-Patrol-${version}.${ext}"
+    },
+    "publish": null
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ARnamaku/sar-patrol.git"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
