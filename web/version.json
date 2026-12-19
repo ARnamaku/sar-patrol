@@ -1,1 +1,1 @@
-{"version": "0.0.17", "notes": "Kode game dan model 3D di versi yang dibagikan kini diacak dan dilindungi supaya tidak mudah disalin. Tidak ada perubahan pada permainan."}
+{"version": "0.0.18", "notes": "Perbaikan ombak berlubang berbentuk kapal saat menghantam gelombang, bayangan ambient occlusion kapal dengan air, ombak lebih panjang dan realistis, serta kamera Kabin Kapten (POV dari dalam kabin dengan stir). Tekan C atau tombol kamera."}
