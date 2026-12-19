@@ -1,1 +1,1 @@
-{"version": "0.0.18", "notes": "Perbaikan ombak berlubang berbentuk kapal saat menghantam gelombang, bayangan ambient occlusion kapal dengan air, ombak lebih panjang dan realistis, serta kamera Kabin Kapten (POV dari dalam kabin dengan stir). Tekan C atau tombol kamera."}
+{"version": "0.0.19", "notes": "Kamera Kabin Kapten untuk semua kapal: ukuran kabin menyesuaikan kapal, haluan kapal terlihat, bendera/tiang/lampu tidak menghalangi. Tombol lampu baru (L). Petir kini sesekali menyambar kapal."}
