@@ -19,4 +19,5 @@ Unduh hanya dari halaman Releases repo ini.
 - Aplikasi desktop: halaman tanpa akses Node.js, *sandbox* aktif, navigasi dikunci ke alamat game, semua izin perangkat (kamera, mikrofon, lokasi, dll.) ditolak.
 - Aplikasi Android: hanya boleh membuka alamat game, tanpa HTTP biasa, tanpa *debugging* WebView; APK rilis ditandatangani kunci tetap.
 - Game tidak mengumpulkan data pribadi. Nama kapten, uang, dan progres hanya disimpan di perangkat pemain.
+- Versi browser menghitung jumlah permainan lewat layanan pihak ketiga Abacus (`abacus.jasoncameron.dev`), satu kali per kunjungan saat misi dimulai. Game tidak menyertakan nama, progres, atau ID apa pun; seperti permintaan web lainnya, layanan itu dapat melihat alamat IP.
 - Build otomatis memakai izin minimum, dependensi terkunci (`package-lock.json`), dan action pihak ketiga dikunci ke commit tertentu.

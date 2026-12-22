@@ -4,11 +4,15 @@
 
 <p align="center">
   <a href="https://arnamaku.github.io/sar-patrol/"><img alt="Main di browser" src="https://img.shields.io/badge/%E2%96%B6%20MAIN%20SEKARANG-di%20browser-ff5f14?style=for-the-badge"></a>
+  <a href="https://arnamaku.github.io/sar-patrol/"><img alt="Jumlah dimainkan di browser" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fabacus.jasoncameron.dev%2Fget%2Farnamaku-sar-patrol%2Fmain-browser&query=%24.value&label=%F0%9F%8E%AE%20DIMAINKAN&suffix=%20kali&style=for-the-badge&color=c0392b"></a>
   <a href="../../releases/latest"><img alt="Unduh" src="https://img.shields.io/github/v/release/ARnamaku/sar-patrol?label=UNDUH&style=for-the-badge&color=0f9d8a"></a>
   <a href="../../releases"><img alt="Jumlah unduhan" src="https://img.shields.io/github/downloads/ARnamaku/sar-patrol/total?label=diunduh&style=for-the-badge&color=24476b"></a>
 </p>
 
 <p align="center"><b>Gratis · Tanpa iklan · Bahasa Indonesia · Bisa dimainkan di HP dan laptop</b></p>
+
+<p align="center">🎮 Angka <b>DIMAINKAN</b> di atas bertambah setiap kali seorang kapten berangkat bertugas lewat browser.<br>
+Laut sedang naik dan masih ada korban yang menunggu. <a href="https://arnamaku.github.io/sar-patrol/"><b>Giliranmu memegang kemudi →</b></a></p>
 
 ---
 
