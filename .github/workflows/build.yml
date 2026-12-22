@@ -161,7 +161,7 @@ jobs:
           mkdir -p rel && find out -type f -exec cp {} rel/ \;
           cd rel && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
       # third-party action pinned to an exact commit (v2.6.2) so a hijacked tag cannot change it
-      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65
+      - uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5
         with:
           tag_name: v${{ needs.version.outputs.ver }}
           target_commitish: ${{ github.sha }}
