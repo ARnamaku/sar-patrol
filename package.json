@@ -16,7 +16,7 @@
     "ios": "cap sync ios"
   },
   "devDependencies": {
-    "electron": "^45.7.0",
+    "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
     "@capacitor/cli": "^9.2.0",
     "@capacitor/assets": "^4.0.0"
