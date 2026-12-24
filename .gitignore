@@ -1,0 +1,6 @@
+# repo ini hanya halaman promosi dan unduhan; kode dan aset game tidak disimpan di sini
+web/*
+!web/version.json
+node_modules/
+*.glb
+*.blend

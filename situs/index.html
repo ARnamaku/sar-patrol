@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAR Patrol: Misi Samudra</title>
+<meta name="description" content="Game penyelamatan laut 3D di browser. Baca ombak, cari korban, bawa mereka pulang. Gratis, main di sarpatrol.pages.dev.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://sarpatrol-akun.celebytes.workers.dev https://abacus.jasoncameron.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://sarpatrol.pages.dev/">
+<meta property="og:title" content="SAR Patrol: Misi Samudra"><meta property="og:description" content="Game penyelamatan laut 3D di browser. Gratis."><meta property="og:image" content="https://arnamaku.github.io/sar-patrol/gambar/dermaga.jpg">
+<link rel="icon" href="ikon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1016">
+<style>
+@font-face{font-family:"Chakra Petch";font-weight:600;font-display:swap;src:url(huruf/chakra-petch-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:700;font-display:swap;src:url(huruf/chakra-petch-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(huruf/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(huruf/inter-latin-600-normal.woff2) format("woff2")}
+:root{--bg:#0b1016;--pn:#18222d;--ln:#34465a;--ink:#eef3f6;--dim:#a8b7c3;--or:#ff7a2a;--em:#ffc27d}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Inter,system-ui,sans-serif}
+h1,h2,h3,.t{font-family:"Chakra Petch",Inter,sans-serif;text-wrap:balance}h2{font-size:clamp(27px,3.6vw,40px);line-height:1.15;margin:0 0 18px;font-weight:700}p{margin:0 0 16px;max-width:62ch}a{color:var(--em);text-underline-offset:3px}img{display:block;width:100%;height:auto}
+.w{width:min(1160px,100% - 40px);margin-inline:auto}section{padding:clamp(52px,8vw,104px) 0}
+.hero{position:relative;min-height:min(100svh,900px);display:flex;align-items:flex-end;background:url(gambar/dermaga.jpg) 62% 50%/cover no-repeat;padding:40px 0 56px}.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,13,18,.9),rgba(9,13,18,.55) 38%,transparent 66%),linear-gradient(0deg,var(--bg),transparent 34%)}.hero .w{position:relative}
+.logo{margin:0 0 20px;line-height:.86;font-weight:700;letter-spacing:.03em}.logo b,.logo i{display:block;font-style:normal;-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content}.logo b{font-size:clamp(84px,14vw,168px);background-image:linear-gradient(180deg,#fff 8%,#c9d3da 42%,#8d9aa5 57%,#e8eef2 90%)}.logo i{font-size:clamp(47px,7.8vw,94px);background-image:linear-gradient(180deg,#ffa15c,#ff6a1c 48%,#c93c08);margin-top:10px}
+.hero p{font-size:clamp(17px,1.7vw,20px);max-width:44ch;color:#dde6ec}.go{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:12px 30px;border-radius:8px;background:linear-gradient(90deg,#d9460c,#ff7a2a 75%);color:#fff;font:700 21px/1.1 "Chakra Petch",sans-serif;text-decoration:none;border:0;cursor:pointer}.go:hover{filter:brightness(1.1)}.go:focus-visible,.b2:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.go svg{width:20px;height:20px}.sub{display:block;margin-top:14px;font-size:14.5px;color:var(--dim)}
+#lama{position:relative;z-index:2;background:var(--pn);border-block:1px solid var(--or);padding:30px 0}#lama[hidden]{display:none}#lama h2{font-size:26px;margin-bottom:8px}#lama p{margin-bottom:14px}#kode{display:block;font:700 34px/1.2 "Chakra Petch",monospace;letter-spacing:.12em;color:var(--or);margin:4px 0 14px}.b2{display:inline-block;min-height:48px;padding:11px 20px;border-radius:8px;border:1px solid var(--ln);background:#26333f;color:var(--ink);font:600 17px "Chakra Petch",sans-serif;text-decoration:none;cursor:pointer;margin:0 10px 8px 0}.b2.u{background:var(--or);border-color:var(--or);color:#1a0900}
+.duo{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}.duo+.duo{margin-top:clamp(48px,7vw,88px)}.duo.r>:first-child{order:2}.duo img{border-radius:10px}.duo h2{font-size:clamp(24px,2.8vw,33px)}
+.strip{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:auto auto;gap:14px}.strip figure{margin:0;position:relative;overflow:hidden;border-radius:10px;background:#000}.strip figure:first-child{grid-row:1/3}.strip img{height:100%;object-fit:cover}.strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 12px;font-size:14.5px;background:linear-gradient(0deg,rgba(5,9,13,.88),transparent)}
+.dl{border-collapse:collapse;width:100%}.dl td,.dl th{text-align:left;padding:15px 12px 15px 0;border-top:1px solid var(--ln);vertical-align:top;font-weight:400}.dl th{font:600 19px "Chakra Petch",sans-serif;white-space:nowrap;padding-right:28px}.dl td{color:var(--dim)}
+details{border-top:1px solid var(--ln);padding:16px 0}summary{cursor:pointer;font:600 19px "Chakra Petch",sans-serif}details ul{margin:12px 0 0;padding-left:20px;color:var(--dim)}details li{margin:6px 0}
+footer{border-top:1px solid var(--ln);padding:34px 0 48px;font-size:14px;color:var(--dim)}footer p{max-width:86ch;margin-bottom:8px}
+@media(max-width:760px){.hero{background-position:72% 50%;min-height:94svh}.hero::before{background:linear-gradient(0deg,var(--bg) 8%,rgba(9,13,18,.72) 46%,transparent 78%)}.duo,.strip{grid-template-columns:1fr}.duo.r>:first-child{order:0}.strip figure:first-child{grid-row:auto}.dl th,.dl td{display:block;border-top:0;padding:0}.dl tr{display:block;border-top:1px solid var(--ln);padding:13px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="w">
+ <h1 class="logo" aria-label="SAR Patrol"><b>SAR</b><i>PATROL</i></h1>
+ <p>Sebuah perahu terbalik di luar pemecah ombak, dan ombaknya terus naik. Kamu kapten kapal SAR-nya: baca laut, temukan korban, bawa semuanya pulang.</p>
+ <a class="go" href="https://sarpatrol.pages.dev/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>Main sekarang</a>
+ <span class="sub">Gratis, langsung di browser HP atau laptop: sarpatrol.pages.dev</span>
+</div></header>
+
+<div id="lama" hidden><div class="w"><h2 id="lj">Progres lamamu masih ada di sini</h2><p id="lp"></p><b id="kode" hidden></b><div id="lb"></div></div></div>
+
+<main>
+<section><div class="w">
+ <div class="duo"><img src="gambar/ombak.jpg" width="1280" height="720" alt="Kapal patroli menembus ombak pada malam badai dengan lampu sorot menyala" loading="lazy"><div><h2>Laut yang bisa membalikkan kapalmu</h2><p>Ombak mengangkat, memiringkan, dan menghantam lambung. Hadapkan haluan ke arah ombak saat set besar datang, atau kapal ikut jadi korban.</p></div></div>
+ <div class="duo r"><img src="gambar/korban.jpg" width="1280" height="720" alt="RIB Penyelamat 7 meter melaju di laut cerah" loading="lazy"><div><h2>Cari, dekati, tarik ke atas kapal</h2><p>Sapu laut dengan teropong, ikuti tanda di radar, lalu pelankan kapal di dekat korban. Pos SAR memandu lewat radio dengan nama kapten pilihanmu.</p></div></div>
+</div></section>
+<section style="padding-top:0"><div class="w"><h2>Dari RIB 7 meter sampai kapal penyelamat 56 meter</h2><p>Dua puluh misi dengan cuaca cerah, kabut, senja, badai, dan malam. Uang hadiah misi dipakai untuk membeli kapal yang lebih besar. Misi harian memberi bonus sekali sehari.</p>
+ <div class="strip"><figure><img src="gambar/besar.jpg" width="1280" height="720" alt="Kapal Penyelamat Lepas Pantai 56 meter" loading="lazy"><figcaption>Kapal Penyelamat Lepas Pantai 56 m, muat 30 korban</figcaption></figure><figure><img src="gambar/malam.jpg" width="1280" height="720" alt="Kapal Penjaga Pantai pada malam badai" loading="lazy"><figcaption>Penjaga Pantai 16,5 m di badai malam</figcaption></figure><figure><img src="gambar/senja.jpg" width="1280" height="720" alt="RIB Penyelamat saat senja" loading="lazy"><figcaption>RIB Penyelamat 7 m, kapal pertamamu</figcaption></figure></div>
+</div></section>
+<section style="padding-top:0"><div class="w duo"><img src="gambar/hp.jpg" width="1688" height="780" alt="Tampilan bermain di HP posisi mendatar" loading="lazy"><div><h2>Enak dimainkan di HP</h2><p>Tuas gas di kiri, kemudi di kanan, layar penuh mendatar. Setelah dibuka sekali, game bisa dimainkan tanpa internet. Hubungkan akun Google kalau ingin progres ikut ke perangkat lain.</p></div></div></section>
+<section id="unduh" style="padding-top:0"><div class="w"><h2>Unduh aplikasinya</h2><p>Berisi game lengkap, bisa dimainkan tanpa internet. Semua berkas ada di <a href="https://github.com/ARnamaku/sar-patrol/releases/latest">halaman rilis GitHub</a>.</p>
+ <table class="dl"><tr><th>Android</th><td>Berkas .apk. Izinkan pemasangan dari sumber ini saat diminta.</td></tr><tr><th>Windows</th><td>Setup .exe untuk dipasang, atau .exe portable yang langsung jalan. Bila SmartScreen muncul, pilih Info lainnya lalu Tetap jalankan.</td></tr><tr><th>macOS</th><td>Berkas .dmg. Klik kanan aplikasinya, lalu pilih Buka.</td></tr><tr><th>Linux</th><td>.AppImage atau .deb.</td></tr></table>
+</div></section>
+<section style="padding-top:0"><div class="w"><h2>Sebelum berlayar</h2>
+ <details><summary>Kontrol di laptop</summary><ul><li>W dan S untuk gas, A dan D untuk kemudi, X untuk netral</li><li>B teropong, C ganti kamera, L lampu sorot, R jangkauan radar</li><li>P atau Esc untuk jeda</li></ul></details>
+ <details><summary>Kontrol di HP</summary><ul><li>Geser tuas di kiri untuk gas, ketuk dua kali untuk netral</li><li>Tombol kiri dan kanan untuk kemudi</li><li>Cubit dua jari untuk zoom</li></ul></details>
+ <details><summary>Perangkat yang dibutuhkan</summary><ul><li>Browser versi terbaru dengan WebGL 2: Chrome, Edge, Firefox, atau Safari</li><li>HP dengan RAM 3 GB ke atas. Kualitas grafis menyesuaikan sendiri dan bisa diatur di Pengaturan</li></ul></details>
+</div></section>
+</main>
+<footer><div class="w"><p>Dibuat oleh Hendi Arwandi dan Multazam. © 2026 ARnamaku, semua hak dilindungi. <a href="https://github.com/ARnamaku/sar-patrol">Repositori</a> · <a href="https://sarpatrol-akun.celebytes.workers.dev/privasi">Kebijakan privasi</a></p><p>Model Tow Boat oleh BoatUS Foundation, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (<a href="https://sketchfab.com/3d-models/tow-boat-86939cf48b914951aa3c6ed2bc8bb446">sumber</a>), diubah: skala, material, dan logo. Tekstur dan model alam dari Poly Haven (CC0).</p></div></footer>
+<script src="progres.js"></script>
+</body>
+</html>
