@@ -1,0 +1,24 @@
+name: Bersihkan versi lama
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bersih.yml']
+permissions: { contents: write, actions: write }
+jobs:
+  bersih:
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: '${{ github.token }}', R: ARnamaku/sar-patrol }
+    steps:
+      - shell: bash
+        run: |
+          set +e
+          for t in $(gh api "repos/$R/tags?per_page=100" --jq '.[].name'); do
+            [ "$t" = v0.0.36 ] && continue
+            gh release delete "$t" -R $R --yes --cleanup-tag
+          done
+          gh api -X PATCH repos/$R/git/refs/tags/v0.0.36 -f sha=$GITHUB_SHA -F force=true --silent
+          gh api -X DELETE repos/$R/git/refs/heads/dependabot/github_actions/softprops/action-gh-release-3.0.6
+          for a in $(gh api --paginate "repos/$R/actions/artifacts?per_page=100" --jq '.artifacts[]|select(.expired|not)|.id'); do
+            gh api -X DELETE repos/$R/actions/artifacts/$a
+          done
+          echo "Sisa tag:"; gh api repos/$R/tags --jq '.[]|.name+" "+.commit.sha'
