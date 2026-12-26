@@ -1,1 +1,1 @@
-{"version": "0.0.61", "notes": "Perbaikan: tampilan tegak di iPhone memenuhi layar sampai ke bawah.", "fitur": ["Perbaikan: tampilan tegak di iPhone memenuhi layar sampai ke bawah"]}
+{"version": "0.0.62", "notes": "Pengaturan grafis lebih nyaman, dan garis di laut diperbaiki.", "fitur": ["Pengaturan grafis diterapkan sekaligus saat menekan Selesai, tanpa memuat ulang berkali-kali", "Perbaikan: garis gelap di laut pada grafis Tinggi dan Ekstrem sudah hilang"]}
