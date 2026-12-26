@@ -1,1 +1,1 @@
-{"version": "0.0.60", "notes": "Kendali baru: controller, gyroscope, dan mouse. Menu iPhone juga dirapikan.", "fitur": ["Pilihan kendali baru: controller, gyroscope, dan kapal mengikuti mouse atau jari", "Menu bisa dijelajahi dengan controller, lengkap dengan getaran", "Perbaikan: menu tegak rapi lagi di iPhone saat dibuka dari layar utama"]}
+{"version": "0.0.61", "notes": "Perbaikan: tampilan tegak di iPhone memenuhi layar sampai ke bawah.", "fitur": ["Perbaikan: tampilan tegak di iPhone memenuhi layar sampai ke bawah"]}
